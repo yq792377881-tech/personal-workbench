@@ -1,0 +1,152 @@
+.record-modal .ant-modal-body {
+  max-height: max(130px, calc(100dvh - 188px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: -6px;
+  padding: 8px 6px 0;
+}
+.record-modal .ant-form-item {
+  min-width: 0;
+  margin-bottom: 15px;
+}
+.record-modal .ant-form-item .ant-form-item-label {
+  padding-bottom: 5px;
+}
+.record-modal .ant-form-item-label > label {
+  font-weight: 500;
+}
+.record-title {
+  position: relative;
+}
+.record-title .record-batch {
+  position: absolute;
+  inset-inline-end: 0;
+  top: -2px;
+  padding-inline: 4px;
+}
+.record-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -7px 0 15px;
+  padding: 7px 10px;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 8px;
+}
+.record-suggestion span[role="status"] {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.record-suggestion .ant-btn {
+  color: var(--accent);
+}
+.record-modal .ant-picker,
+.record-modal .ant-input-number {
+  width: 100%;
+}
+.record-actions,
+.record-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.record-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.record-actions .record-secondary {
+  margin-right: auto;
+}
+.record-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 0 18px;
+}
+.record-date,
+.matter-risk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.record-presets {
+  align-self: start;
+  gap: 5px;
+  margin-top: 27px;
+}
+.record-presets .ant-btn {
+  padding-inline: 10px;
+}
+.record-columns.matter-state {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.record-details,
+.record-links {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px;
+}
+.record-details summary {
+  color: var(--accent);
+  font-weight: 500;
+  width: fit-content;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.record-details[open] summary {
+  margin-bottom: 10px;
+}
+.record-links .task-evidence {
+  margin: 0;
+  font-size: 13px;
+}
+.record-links .task-evidence > button {
+  font-weight: 500;
+}
+.record-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+}
+.record-links .task-evidence:has(> button[aria-expanded="true"]) {
+  flex-basis: 100%;
+  min-width: 0;
+}
+@media (max-width: 580px) {
+  .record-columns,
+  .record-columns.matter-state {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-modal .ant-modal-container {
+    padding-inline: 16px;
+  }
+  .record-actions {
+    gap: 6px;
+  }
+  .record-actions .ant-btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .record-date {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .record-presets {
+    margin-top: -8px;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .record-actions.task-edit-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .record-actions.task-edit-actions .ant-btn {
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+  }
+}

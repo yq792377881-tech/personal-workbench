@@ -1,0 +1,37 @@
+# 本地数据与密钥
+data/
+backups/
+*.sqlite3*
+*.sqlite
+*.db
+secret_key
+.env
+.env.*
+!.env.example
+.codex/*
+!.codex/config.example.toml
+mcp-connections.json
+mcp-servers.json
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 前端
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 平台构建产物
+*.app/
+/v2/mac/build/
+*.exe
+
+# 系统
+.DS_Store

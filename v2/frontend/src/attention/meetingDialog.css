@@ -1,0 +1,94 @@
+.meeting-dialog .ant-modal-body,
+.meeting-preview .ant-modal-body {
+  overflow-wrap: anywhere;
+  max-height: min(72vh, calc(100dvh - 158px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.meeting-dialog .att-form {
+  gap: 12px;
+}
+.meeting-prep {
+  line-height: 1.6;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+}
+.meeting-prep strong,
+.meeting-prep [role="status"] {
+  color: var(--accent);
+}
+.meeting-prep.conflict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #fff4e8;
+}
+.meeting-prep.conflict strong {
+  color: var(--warn);
+}
+.meeting-prep p,
+.meeting-preview p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+  max-height: 14vh;
+  overflow: auto;
+}
+.meeting-preview b {
+  display: block;
+  margin-top: 12px;
+}
+.meeting-candidates {
+  max-height: 24vh;
+  overflow-y: auto;
+  margin: 5px 0;
+}
+.meeting-dialog .att-form .meeting-candidates label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 6px 0;
+  line-height: 1.5;
+}
+.meeting-candidates .ant-checkbox-label {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.meeting-candidates .ant-checkbox-label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meeting-candidates small {
+  font-size: 12px;
+}
+.meeting-dialog .att-form .ant-select {
+  max-width: 100%;
+}
+@media (max-width: 520px) {
+  .meeting-dialog .ant-modal-container,
+  .meeting-preview .ant-modal-container {
+    padding: 16px;
+  }
+  .meeting-prep {
+    padding: 10px;
+  }
+  .meeting-dialog .att-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meeting-dialog .att-form .ant-input {
+    min-width: 0;
+  }
+  .meeting-dialog .meeting-prep .ant-btn {
+    min-height: 32px;
+  }
+}

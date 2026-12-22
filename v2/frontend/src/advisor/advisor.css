@@ -1,0 +1,38 @@
+.advisor-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.advisor-list,
+.advisor-result {
+  background: #f3f7f5;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.advisor-result p,
+.advisor-list div {
+  white-space: pre-wrap;
+  margin: 5px 0 10px;
+}
+.advisor-list small {
+  color: var(--ink-2);
+}
+.advisor-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.advisor-flow > .ant-btn {
+  align-self: flex-start;
+}
+.advisor-flow label .ant-input {
+  margin-top: 6px;
+}
+.advisor-result ol {
+  padding-left: 20px;
+}

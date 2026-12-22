@@ -1,0 +1,299 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes personal-material-in {
+    from {
+      opacity: 0.01;
+    }
+    18%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes personal-material-out {
+    0%,
+    72% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  [data-motion="rich"]
+    .ant-modal-root
+    .ant-modal:not(.command-panel):is(.ant-zoom-appear-active, .ant-zoom-enter-active),
+  [data-motion="standard"]
+    .ant-modal-root
+    .ant-modal.assistant-dialog:is(.ant-zoom-appear-active, .ant-zoom-enter-active) {
+    animation: personal-material-in var(--material-in, 245ms) var(--desk-out) both;
+  }
+  [data-motion="rich"] .ant-modal-root .ant-modal:not(.command-panel).ant-zoom-leave-active,
+  [data-motion="standard"] .ant-modal-root .ant-modal.assistant-dialog.ant-zoom-leave-active {
+    animation: personal-material-out var(--material-out, 170ms) ease both;
+  }
+  .assistant-dialog {
+    --material-in: 360ms;
+    --material-out: 235ms;
+  }
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* 保留阅读区对比度，只让工具和反馈层透光。 */
+[data-theme="aurora"] .shell .quickbar {
+  background: linear-gradient(122deg, #ffffffeb, #f5f6ffe3 52%, #fdfbffef);
+  box-shadow:
+    inset 0 1px #fff,
+    0 2px 14px #35429106;
+}
+[data-theme="aurora"] .shell .desk-tools .desk-search {
+  background: #e9edfaab;
+  box-shadow:
+    inset 0 1px 2px #525da50f,
+    0 1px #ffffffde;
+}
+[data-theme="aurora"] .shell .desk-tools .desk-search:hover {
+  background: #fff;
+  box-shadow:
+    0 4px 14px #7372d71a,
+    inset 0 0 0 1px #999dfe4f;
+}
+[data-theme="aurora"] .desk-actions .desk-add {
+  box-shadow:
+    0 3px 9px #583ee92e,
+    inset 0 1px #ffffff5c,
+    inset 0 -1px #23187c4a;
+}
+[data-theme="aurora"] .ant-modal:not(.ad-glass, .orbit-week) .ant-modal-container {
+  border: 1px solid #ffffffbf;
+  border-radius: 21px;
+  box-shadow:
+    inset 0 1px #ffffffd9,
+    0 20px 70px -16px #0c163b52;
+}
+[data-theme="aurora"] .ant-modal-root .ant-modal-mask {
+  background: #0b123956;
+  backdrop-filter: blur(3px) saturate(85%);
+}
+[data-theme="aurora"] .ant-modal-root:has(.assistant-dialog) .ant-modal-mask {
+  background: radial-gradient(ellipse at 50% 4%, #1b35662b, #10163499);
+  backdrop-filter: blur(6px);
+}
+[data-theme="aurora"] .agent-action.ant-btn {
+  border-color: #c7cbf94a;
+  background: linear-gradient(115deg, #eff4ff, #eeeafd);
+  color: #4e38b9;
+  font-weight: 550;
+  box-shadow: inset 0 1px #ffffff94;
+}
+[data-theme="aurora"] .agent-action.ant-btn:enabled:hover {
+  background: linear-gradient(115deg, #dfedff, #ece3ff);
+  border-color: #afabff;
+  color: #3f2da1;
+}
+.agent-action.ant-btn:disabled {
+  opacity: 0.57;
+}
+.shell .desk-task[data-order-drop] {
+  background: var(--accent-soft);
+}
+.shell .qe-selected {
+  background: color-mix(in srgb, var(--accent) 7%, white);
+}
+@keyframes personal-roll {
+  from {
+    opacity: 0.3;
+    translate: 0 36%;
+  }
+}
+@keyframes personal-press {
+  0% {
+    scale: 0.93;
+  }
+  65% {
+    scale: 1.035;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes personal-wake {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    filter: blur(3px);
+  }
+}
+@keyframes personal-flash {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.87);
+  }
+}
+@keyframes personal-radiance {
+  0% {
+    background-position: 0 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+@keyframes personal-iris {
+  from {
+    clip-path: circle(0 at var(--iris-x) var(--iris-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--iris-x) var(--iris-y));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="rich"]::view-transition-new(root) {
+    animation: personal-iris 510ms cubic-bezier(0.4, 0.15, 0.26, 1) both;
+  }
+  html[data-motion="rich"]::view-transition-old(root) {
+    animation: none;
+  }
+  .shell .rail-link b,
+  .shell .folio-head em,
+  .pulse-ask b {
+    animation: personal-roll 0.32s var(--desk-out) both;
+    font-variant-numeric: tabular-nums;
+  }
+  .shell
+    :is(
+      .sub-nav a[aria-current],
+      .week-switch button[aria-pressed="true"],
+      .day-panels button[aria-pressed="true"]
+    ),
+  .ant-radio-button-wrapper-checked,
+  .ant-checkbox-checked .ant-checkbox-inner {
+    animation: personal-press 0.32s var(--desk-out);
+  }
+  .shell .desk-task,
+  .shell .sub-nav a,
+  .shell .appearance-switch,
+  .shell .week-switch button,
+  .shell .action-tabs button,
+  .shell .desk-actions button,
+  .shell .rail-link svg,
+  .ant-modal .search-item,
+  .shell .ant-btn,
+  .ant-modal .ant-btn {
+    transition:
+      background-color 165ms,
+      color 165ms,
+      border-color 180ms,
+      box-shadow 170ms,
+      opacity 0.18s,
+      scale 0.21s var(--desk-out),
+      rotate 0.25s var(--desk-out),
+      translate 0.21s var(--desk-out);
+  }
+  .shell .desk-task[data-order-drop="before"] {
+    translate: 0 3px;
+  }
+  .shell .desk-task[data-order-drop="after"] {
+    translate: 0 -3px;
+  }
+  :is(.shell, .ant-modal)
+    :is(
+      .ant-btn,
+      .appearance-switch,
+      .manual-grip,
+      .action-more,
+      .command-scopes button,
+      .rail-link svg
+    ):enabled:active {
+    scale: 0.95;
+    transition-duration: 80ms;
+  }
+  .shell .ant-empty,
+  .command-empty,
+  .shell .ant-skeleton {
+    animation: personal-wake 0.27s var(--desk-out);
+  }
+  [data-motion="rich"] .shell .qe-selected .ant-checkbox-inner {
+    animation: personal-press 0.26s var(--desk-out);
+  }
+  [data-motion="rich"] .ant-modal .search-item[aria-selected="true"] svg {
+    animation: personal-flash 0.21s var(--desk-out);
+  }
+  [data-motion="rich"] .pulse-island:is([data-state="running"], [data-state="ready"]) .pulse-main::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        108deg,
+        transparent 3%,
+        #99dbff45 17%,
+        #97ffff 26%,
+        #b294ff 38%,
+        transparent 60%
+      )
+      0 50% / 200% 100%;
+    mask:
+      linear-gradient(white, white) content-box,
+      linear-gradient(white, white);
+    mask-composite: exclude;
+    animation: personal-radiance 3.1s linear infinite;
+  }
+  [data-motion="rich"] .pulse-island[data-state="ready"] .pulse-main::after {
+    animation-iteration-count: 2;
+  }
+  [data-motion="rich"] .ant-message-notice-content {
+    border-radius: 22px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+      inset 0 1px #ffffff8f,
+      0 5px 25px #2330652b;
+  }
+  [data-motion="rich"] .shell .desk-add svg,
+  [data-motion="rich"] .shell .agent-action svg {
+    transition: rotate 0.4s var(--desk-out);
+  }
+  [data-motion="rich"] .shell .desk-add:hover svg {
+    rotate: 90deg;
+  }
+  [data-motion="rich"] .shell .agent-action:hover svg {
+    rotate: -20deg;
+  }
+  .shell .appearance-switch:hover {
+    rotate: -12deg;
+  }
+  .shell .rail-link:hover svg {
+    scale: 1.1;
+    translate: 0 -1px;
+  }
+  .shell .week-switch button:not([aria-pressed="true"]):hover {
+    translate: 0 -2px;
+  }
+  html[data-motion="standard"] :is(.orbit-light, .zen-orbits) i,
+  html[data-motion="standard"] :is(.orbit-light, .zen-orbits)::after,
+  html[data-motion="standard"] :is(.orbit-moon, .orbit-spark) {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-island *,
+  .selection-actions *,
+  .pulse-island *::before,
+  .pulse-island *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 930px) {
+  .shell :is(.detail-head, .report-toolbar, .qe-task-head) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}

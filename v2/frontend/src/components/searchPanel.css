@@ -1,0 +1,266 @@
+.command-panel .ant-modal-container {
+  border-radius: 19px;
+  padding: 22px;
+}
+.command-panel .desk-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 5px;
+}
+.command-panel .ant-input-affix-wrapper {
+  min-height: 44px;
+  gap: 7px;
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+}
+.command-panel .ant-input-affix-wrapper:after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #92ccff, #7dfbef, transparent);
+  opacity: 0;
+}
+.command-title,
+.command-filter,
+.command-help,
+.command-scopes {
+  display: flex;
+  align-items: center;
+}
+.command-title {
+  gap: 9px;
+}
+.command-filter,
+.command-help {
+  gap: 6px;
+  justify-content: space-between;
+}
+.command-scopes {
+  flex: none;
+  position: relative;
+  border-radius: 9px;
+  padding: 3px;
+  background: var(--paper);
+  isolation: isolate;
+  --switch-width: 59px;
+}
+.command-scopes i {
+  width: var(--switch-width);
+  position: absolute;
+  inset-block: 3px;
+  border-radius: 7px;
+  background: var(--accent);
+  z-index: -1;
+}
+.command-scopes button {
+  width: var(--switch-width);
+  height: 31px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+}
+.command-scopes button[aria-pressed="true"] {
+  color: white;
+  font-weight: 600;
+}
+.command-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(375px, max(90px, calc(100dvh - 285px)));
+  scrollbar-width: thin;
+}
+.command-list .search-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  min-height: 40px;
+  border-radius: 9px;
+}
+.command-list .command-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.command-list .search-item > svg,
+.command-list .search-item .num {
+  flex: none;
+  color: var(--ink-2);
+}
+.command-list .search-item[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.command-list .search-snippet {
+  margin-top: 2px;
+}
+.command-list kbd {
+  margin-left: auto;
+  font: 12px var(--mono);
+  padding: 1px 5px;
+  color: var(--ink-2);
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.command-help,
+.command-status,
+.command-empty {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.command-status {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.command-empty {
+  padding: 5px 0 18px;
+  text-align: center;
+}
+.command-help {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.command-panel [role="alert"] {
+  margin: 0 0 8px;
+  color: var(--danger);
+}
+.command-panel [role="alert"] button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  color: var(--accent);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-theme="aurora"] .command-panel {
+  --ink: #f1f3ff;
+  --ink-2: #b8c6e4;
+  --line: #c6d9ff29;
+  --accent: #99edff;
+  --danger: #ffb9be;
+  --paper: #070c285e;
+  color: var(--ink);
+}
+[data-theme="aurora"] .command-panel .ant-modal-container {
+  color: var(--ink);
+  border: 1px solid #b8d8ff59;
+  background:
+    radial-gradient(ellipse 80% 280px at 95% 0%, #413578a3, transparent),
+    radial-gradient(ellipse 73% 280px at 0% 0%, #244869bb, transparent), #10162f;
+  box-shadow:
+    0 24px 80px #080f336e,
+    inset 0 1px #b8d8ff30;
+}
+[data-theme="aurora"] .command-panel .ant-modal-header {
+  background: transparent;
+}
+[data-theme="aurora"] .command-panel :is(.ant-modal-close, .command-title) {
+  color: var(--ink);
+}
+[data-theme="aurora"] .command-panel .command-title svg,
+[data-theme="aurora"] .command-panel .ant-input-prefix,
+[data-theme="aurora"] .command-list .search-item[aria-selected="true"] > svg {
+  color: var(--accent);
+}
+[data-theme="aurora"] .command-panel .ant-input-affix-wrapper {
+  background: #0b1435b3;
+  color: var(--ink);
+  border-color: #bdd3ff5c;
+}
+[data-theme="aurora"] .command-panel .ant-input-affix-wrapper-focused {
+  border-color: #90e8ffbb;
+  box-shadow: 0 0 0 3px #8bdeff16;
+}
+[data-theme="aurora"] .command-panel .ant-input-clear-icon {
+  color: var(--ink-2);
+}
+[data-theme="aurora"] .command-panel input::placeholder {
+  color: var(--ink-2);
+}
+[data-theme="aurora"] .command-scopes i {
+  background: linear-gradient(125deg, #3e68bf, #6752d5);
+  box-shadow:
+    inset 0 1px #d0ebff66,
+    0 3px 10px #07122d85;
+}
+[data-theme="aurora"] .command-list {
+  scrollbar-color: #60698d transparent;
+}
+[data-theme="aurora"] .command-list .search-item:hover {
+  background: #d8edff12;
+}
+[data-theme="aurora"] .command-list .search-item[aria-selected="true"] {
+  color: white;
+  background: linear-gradient(105deg, #234877, #393175);
+  box-shadow:
+    inset 3px 0 var(--accent),
+    inset 0 0 0 1px #b4cfff29;
+}
+[data-theme="aurora"] .command-panel :focus-visible {
+  outline-color: var(--accent);
+}
+@keyframes command-scan {
+  from {
+    transform: translateX(-95%);
+  }
+  to {
+    transform: translateX(95%);
+  }
+}
+@keyframes command-select {
+  from {
+    transform: translateX(-3px);
+    opacity: 0.5;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .command-panel [data-pending="true"] .ant-input-affix-wrapper:after {
+    opacity: 1;
+    animation: command-scan 1.15s linear infinite;
+  }
+  .command-scopes i {
+    transition: transform 240ms var(--desk-out);
+  }
+  .command-scopes button {
+    transition: color 160ms ease;
+  }
+  .command-list .search-item[aria-selected="true"] > :is(svg, .num) {
+    animation: command-select 210ms var(--desk-out);
+  }
+  .command-list .search-item {
+    transition:
+      background-color 0.14s ease,
+      color 0.14s ease,
+      box-shadow 0.14s ease;
+  }
+}
+@media (max-width: 500px) {
+  .command-panel .ant-modal-container {
+    padding: 17px 14px;
+  }
+  .command-scopes {
+    --switch-width: 47px;
+  }
+  .command-help span:last-child {
+    display: none;
+  }
+  .command-help,
+  .command-status {
+    font-size: 12px;
+  }
+}

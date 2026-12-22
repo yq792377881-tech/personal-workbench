@@ -1,0 +1,49 @@
+.quick-plan {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 16px 0 20px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.quick-plan p,
+.quick-plan dl {
+  margin: 0;
+}
+.quick-plan p,
+.quick-plan dt,
+.quick-plan small {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.quick-plan dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 15px;
+  align-items: baseline;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+}
+.quick-plan dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.quick-plan dd strong {
+  color: var(--accent);
+  font-size: 16px;
+}
+.quick-plan-warn {
+  color: var(--warn);
+}
+.quick-plan-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-plan-actions .ant-btn-link {
+  padding-inline: 0;
+  margin-right: auto;
+}

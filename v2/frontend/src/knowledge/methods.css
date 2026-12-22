@@ -1,0 +1,98 @@
+.task-methods {
+  margin-top: -10px;
+}
+.task-methods > button {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.task-methods .method-count {
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.task-methods .method-count.empty {
+  color: var(--ink-2);
+  background: var(--paper);
+}
+.task-methods p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.method-links,
+.method-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.method-links {
+  margin-top: 8px;
+}
+.method-summary {
+  justify-content: space-between;
+}
+.method-summary .valid {
+  color: var(--accent);
+}
+.method-summary .retired {
+  color: var(--warn);
+}
+.method-summary small {
+  font-size: 13px;
+}
+.review-form .ant-form-item {
+  margin-bottom: 16px;
+}
+.review-form .review-advisor {
+  margin: -10px 0 8px;
+}
+.review-form .ant-alert {
+  margin-bottom: 16px;
+}
+.method-context {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.method-check,
+.method-check label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.method-check {
+  padding: 4px 6px 4px 2px;
+}
+.method-check label {
+  font-weight: 500;
+  gap: 5px;
+}
+.method-check blockquote,
+.method-check p {
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.7;
+}
+.method-check blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  background: var(--accent-soft);
+}
+.method-check summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.method-check p,
+.method-check small {
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-top: 5px;
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>今日 · 实验室个人工作台 | 交互原型</title>
+<style>
+:root{--ink:#1d302e;--gray:#5c6b68;--line:#dfe6e2;--paper:#f6f8f6;--pine:#006353;--mint:#e4f3ed;--warm:#8b4a16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+button,select{color:var(--ink);border:1px solid #ccd8d3;padding:9px 15px;border-radius:8px;cursor:pointer;background:white;font:inherit;font-size:14px;font-weight:500}
+button:hover,select:hover{background:#f0f5f3;border-color:#94aba2}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c28f4b;outline-offset:3px}
+button.primary{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover{background:#084b42}
+button.link{background:none;color:var(--pine);border:none;padding:3px 0;font-size:14px}
+.link:hover{text-decoration:underline}
+button:disabled{opacity:.5;cursor:default}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.36;letter-spacing:-.03em}
+h2{font-size:19px;line-height:1.5;letter-spacing:-.02em}
+h3{font-size:16px}
+p{font-size:14px;color:var(--gray)}
+small,.muted,footer{color:var(--gray);font-size:13px}
+.row,nav,.actions,.brand,.tabs,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.wrap{width:min(1130px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{min-height:69px}
+.brand{font-size:17px;font-weight:650;gap:11px}
+svg{display:block}
+nav{gap:4px}
+nav button,.tabs button{background:none;border-color:transparent;color:var(--gray);padding:7px 14px}
+nav button.on{background:var(--mint);color:var(--pine);font-weight:600}
+.demo{border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:11px;letter-spacing:1px;color:var(--gray)}
+.intro{margin:18px 0 18px}
+.intro p{margin-top:4px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:white;padding:23px 25px;box-shadow:0 3px 7px #12342a04;min-width:0}
+.panel.accent{border-top:3px solid var(--pine);padding-top:21px}
+.eyebrow{font-size:12px;color:var(--pine);font-weight:600;letter-spacing:.08em}
+hr{height:1px;border:0;background:var(--line);margin:18px 0}
+.dash{height:2px;background:var(--pine);width:14px;display:inline-block;vertical-align:middle}
+.time{font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#455350}
+.time small{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#6c7774;display:block}
+.slot{display:grid;grid-template-columns:57px 1fr auto;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.slot .work{border-left:3px solid #a7c2b6;padding-left:15px}
+.slot.now .work{border-color:var(--pine)}
+.slot.fixed .work{border-color:#c9cfcd}
+.slot.fixed{color:var(--gray)}
+.slot.now h3{color:var(--pine)}
+.slot .meta{font-size:13px;margin-top:3px;color:var(--gray)}
+.bar{display:flex;gap:4px;margin:17px 0 7px}
+.bar i{height:7px;display:block;background:#9dc3b9;border-radius:2px;flex:2}
+.bar i:first-child{background:var(--pine)}
+.bar i:nth-child(2){flex:1}
+.bar i:nth-child(3){flex:1;background:repeating-linear-gradient(120deg,#b5bfbc,#b5bfbc 2px,#eef1f1 2px,#eef1f1 4px)}
+label{color:var(--gray);font-size:13px}
+select{padding:5px 8px}
+.badge{display:inline-block;background:var(--mint);border-radius:5px;padding:3px 8px;color:var(--pine);font-size:12px;font-weight:550}
+.warn{background:#fff3e6;color:var(--warm)}
+.box{background:#f1f6f4;border-radius:10px;padding:15px 16px;margin-top:16px}
+.box.warn{background:#fff6ec}
+.box p{margin-top:4px}
+.note{font-size:14px;margin-top:10px}
+.actions{margin-top:18px;gap:8px}
+.actions .primary{flex:1}
+.diff{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:11px;margin:16px 0}
+.diff p{margin-top:3px}
+.inside{margin-top:13px}
+details{font-size:14px;margin:14px 0 0;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--pine);font-weight:500}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item p{margin:5px 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:11px 18px;margin:15px 0 0;font-size:14px}
+dt{color:var(--gray)}
+dd{margin:0}
+.number{font-size:29px;letter-spacing:-.03em;font-weight:600;color:var(--pine)}
+.data{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.data div{display:flex;flex-direction:column}
+.data b{font-size:22px}
+ul{padding-left:20px;font-size:14px}
+footer{margin:16px 0 24px}
+footer .spread{gap:6px}
+.tabs{gap:0}
+.tabs button{padding:5px 10px;font-size:13px}
+.tabs button.on{font-weight:600;background:#e4ebe7;color:var(--ink)}
+.status{font-size:13px;color:var(--pine);line-height:1.6;margin-top:14px}
+@media(max-width:910px){.grid{grid-template-columns:1fr;gap:16px}.panel{padding:19px}.wrap{width:min(94%,720px)}header .wrap{padding:13px 0}.intro{margin:17px 0}.slot{gap:8px}.slot .work{padding-left:10px}.demo{display:none}nav{gap:0}nav button{padding:6px 10px}}
+@media(max-width:550px){h1{font-size:25px}.panel{padding:16px}.data b{font-size:18px}.slot{grid-template-columns:47px 1fr auto}.slot h3{font-size:14px}.slot button{font-size:12px}.slot .meta{font-size:12px}.intro p{font-size:13px}.time{font-size:13px}.brand{font-size:16px}.actions button{padding:9px 11px}.tabs button{padding:6px 7px}.wrap{width:92%}}
+</style>
+<header><div class="wrap spread"><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006353"/><path d="M8 22V11m8 11V7m8 15v-8M8 25h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>实验室个人工作台<span class="demo">交互原型</span></div><nav aria-label="主要页面" id="nav"></nav><button class="link" data-do="reset">↺　重置示例</button></div></header>
+<div class="wrap">
+<main id="main" aria-live="polite"></main>
+<footer><div class="spread"><div class="tabs" id="tabs"></div><span>切换情景将重置进度 · 离线示例 · 刷新即复原</span></div></footer>
+</div>
+<script>
+function initial(scenario=0){
+  const review=scenario===2;
+  return {scenario, page:review?3:0, locked:scenario===1, stage:review?'accepted':'pending', hour:'10:00',
+    aligned:review, done:review, draft:false, linked:false, follow:false, next:false, proof:false};
+}
+function transition(previous,action,value){
+  const s={...previous};
+  if(action==='scene')return initial(Number(value));
+  if(action==='reset')return initial();
+  if(action==='view')s.page=Number(value);
+  if(action==='lock'&&s.stage!=='accepted')s.locked=!s.locked;
+  if(action==='move'&&s.stage==='pending')s.hour=value;
+  if(action==='propose'&&s.stage!=='accepted'){s.stage='pending'; s.page=0;}
+  if(action==='decline'&&s.stage==='pending')s.stage='held';
+  if(action==='apply'&&s.stage==='pending'&&!s.locked)s.stage='accepted';
+  if(action==='undo'&&s.stage==='accepted'&&!s.aligned)s.stage='pending';
+  if(action==='align'&&s.stage==='accepted')s.aligned=true;
+  if(action==='done'&&s.aligned)s.done=true;
+  if(action==='write'&&s.done)s.draft=true;
+  if(action==='link'&&s.draft)s.linked=true;
+  if(action==='follow'&&s.done)s.follow=true;
+  if(action==='next'&&s.linked)s.next=true;
+  if(action==='verify'&&s.follow&&s.next)s.proof=true;
+  return s;
+}
+</script>
+<script>
+let s=initial();
+const byId=id=>document.getElementById(id);
+const go=(label,action,style='',v='',disabled=false)=>'<button class="'+style+'" data-do="'+action+'" data-value="'+v+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+const page=(label,n,style='link')=>go(label,'view',style,n);
+const tag=(t,w=false)=>'<span class="badge'+(w?' warn':'')+'">'+t+'</span>';
+const item=(name,detail,extra='')=>'<div class="item"><div class="spread"><h3>'+name+'</h3>'+extra+'</div><p>'+detail+'</p></div>';
+const row=(a,b,c,d,e='',cls='')=>'<div class="slot '+cls+'"><div class="time">'+a+'<small>'+b+'</small></div><div class="work"><h3>'+c+'</h3><div class="meta">'+d+'</div></div>'+e+'</div>';
+const panel=(t,body,accent=false)=>'<section class="panel'+(accent?' accent':'')+'"><h2>'+t+'</h2>'+body+'</section>';
+const heading=(t,p,e='')=>'<div class="intro spread"><div><h1>'+t+'</h1><p>'+p+'</p></div>'+e+'</div>';
+const box=(t,p,w=false)=>'<div class="box'+(w?' warn':'')+'"><h3>'+t+'</h3><p>'+p+'</p></div>';
+const buttons=(...arr)=>'<div class="actions">'+arr.join('')+'</div>';
+const grid=(a,b)=>'<div class="grid">'+a+b+'</div>';
+const data=()=>'<div class="data"><div><small>10 月成本</small><b>100,000</b></div><div><small>11 月成本</small><b>112,000</b></div><div><small>原表差异</small><b>+12%</b></div></div>';
+const amounts='原表差额 12,000 元中，10,000 元来自新增纳入范围。其余 2,000 元原因待查。';
+const task='核对范围并备妥差异说明';
+const sources=()=>item('企微摘录','「请在今天 15:30 前说明 11 月成本差异。」','<small>本人转出 · 12 月 16 日</small>')+
+  item('经营例会纪要','「比较前先核实新增计入的费用是否也在上月范围内。」','<small>纪要 · 第 4 段</small>')+
+  item('月度费用汇总.xlsx','10 月、11 月两张表的 F18 为总额。11 月明细第 24 行新增 10,000 元，需核对口径。','<small>本地文件 · 第 2 版</small>');
+function proposal(){
+  if(s.stage==='held')return panel('原计划已保留',box('1 条线索仍在收集箱','尚未新增正式待办。差异说明需要在今天 15:30 前备妥。',true)+buttons(page('回看材料',2,''),go('重新建议安排','propose','primary')),true);
+  if(s.stage==='accepted')return panel('重排已确认',box('14:00 开始核对成本范围','排班工作移到周四 '+s.hour+'，周五截止。例会结论、固定会议和月报安排保持不变。')+
+    item('本次确认的内容','新增 1 条行动、移动 1 个时段。未改截止日，未发送消息。')+
+    item('经营分析',s.done?'说明已备妥。未解释差额待跟进。':s.aligned?'已确认同范围比较，待核对差异说明。':'两期纳入范围可能不同，尚待核实。')+
+    buttons(!s.aligned?go('撤销重排','undo'):'',page(s.done?'回看本次判断':'开始核对范围',s.done?3:1,'primary')),true);
+  const change=s.locked?
+    box('15:30 前排不下','排班已锁定。截止前即便挪走例会结论，也只有 30 分钟，连续核对还差 30 分钟。',true):
+    '<div class="diff">'+tag('改排')+'<div><h3>整理排班方案</h3><p>今天 14:00　→　<label>周四 <select id="hour" aria-label="改排到周四几点">'+['10:00','11:00'].map(t=>'<option '+(s.hour===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label></p><p>仍在周五截止，提前量减少一天。</p></div></div>';
+  return panel(s.locked?'排班已锁定，需要另做取舍':'先核对成本差异，排班改到明天',
+    '<p class="note">说明今天 15:30 截止，需连续 60 分钟。排班周五到期。</p>'+
+    '<div class="diff">'+tag('新增')+'<div><h3>'+task+'</h3><p>'+(s.locked?'尚未排入':'建议今天 14:00–15:00')+' · 智能体估计 60 分钟</p></div></div>'+change+
+    '<details><summary>查看 3 处依据与合并理由</summary>'+sources()+'<p class="inside">同一个月、同一指标、同一交付要求，合为一条候选。预计核对 40 分钟，整理说明 20 分钟，尚待本人判断。</p></details>'+
+    '<hr><p>确认前不改动原计划。'+(s.locked?'解锁排班后可重新判断。':'确认将新增 1 条待办，改排 1 条。')+'</p>'+
+    buttons(go('保留原计划','decline'),s.locked?go('解锁排班并重算','lock','primary'):go('确认应用','apply','primary')),true)
+}
+function today(){
+ const ok=s.stage==='accepted';
+ const occupied=s.locked?90:150;
+ return heading('12 月 16 日，周三','临时要解释成本差异，今天先放下哪件事？',page('查看收集箱　→',2))+
+ grid(panel('下午安排　<small>14:00 — 17:00</small>',
+ '<div class="bar"><i></i><i></i><i></i><i></i></div><small>可排 '+occupied+' 分钟　·　已排 '+occupied+' 分钟　·　空余 0 分钟</small>'+
+ row('14:00','15:00',ok?task:'整理排班方案',ok?'经营分析 · 今天 15:30 截止':'排班管理 · 周五截止',ok?(s.done?tag('已备妥'):page('核对',1)):go(s.locked?'已锁定 · 解锁':'锁定','lock','link'),'now')+
+ row('15:00','15:30','整理例会结论','例行工作 · 今天截止')+
+ row('15:30','16:00','运营例会','既有日程',tag('固定'),'fixed')+
+ row('16:00','17:00','起草月报','经营分析 · 周四截止')+
+ '<p class="inside">'+(s.locked?'固定会议和已锁定的 60 分钟已从可排时间扣除。':ok?'已确认调整 · 原安排及变更原因可在复盘查看。':'固定会议已扣除。锁定排班后可以查看时间冲突。')+'</p>'),proposal())
+}
+function inbox(){
+ const ok=s.stage==='accepted';
+ return heading('收集箱','本人转出消息，工作台把相关的记录放到一起。')+
+ grid(panel('3 份材料　<small>示例已导入</small>',sources()+'<p class="inside">企微摘录由本人提供。示例只展示整理结果，不读取真实消息或文件。</p>'),
+ panel(ok?'已关联到正式待办':'合并为 1 条候选行动',box(task,'经营分析 · 今天 15:30 前 · 高重要度')+
+ '<dl><dt>共同线索</dt><dd>11 月成本与上月的差异</dd><dt>原文要求</dt><dd>说明差异，先对齐两期范围</dd><dt>仍待核实</dt><dd>新增费用是否足以解释全部差额</dd><dt>安排状态</dt><dd>'+(ok?'已确认':s.stage==='held'?'暂缓，仍留在收集箱':'等待本人判断')+'</dd></dl>'+
+ buttons(ok?page('查看经营分析',1,'primary'):go('建议今天怎么排','propose','primary')),true))
+}
+function lines(){
+ const ok=s.stage==='accepted';
+ const left=panel('经营分析　<small>11 月成本差异</small>',data()+'<small>单位为元 · 两期自然月 · 费用汇总 F18</small>'+
+ (s.aligned?box('同范围成本上升 2%',amounts)+'<dl><dt>本期可比值</dt><dd>112,000 − 10,000 = 102,000 元</dd><dt>可比环比</dt><dd>（102,000 − 100,000）÷ 100,000</dd></dl>':
+ box('两期范围待核','原表差异包含新增纳入的费用。当前不能据此下经营结论。',true))+
+ '<details><summary>回看来源和原始数字</summary>'+sources()+'</details>'+
+ (ok?(!s.aligned?'<hr><p>示例明细已核实，11 月多纳入 10,000 元，10 月不含该项，其他条件一致。按两期共同范围比较，保留两期原表。</p>'+buttons(go('确认比较范围','align','primary')):
+ s.done?buttons(page('复盘这次差异',3,'primary')):buttons(go('确认说明已备妥','done','primary'))):buttons(page('先审阅排程建议',0,'primary'))),true);
+ const right=panel('本周其他进展',item('排班管理',ok?'周四 '+s.hour+' 整理方案，周五截止。':'今天 14:00 整理方案，周五截止。',tag('进行中'))+
+ item('交付时效','等待统计范围反馈，周四回看。',tag('等待中',true))+
+ item('例行工作','今天 15:00 整理结论，15:30 参加例会。',tag('已安排'))+
+ box('经营分析 · 下一步',s.done?'追查 2,000 元剩余差异。改进验证另行跟进。':ok?s.aligned?'确认差异说明是否备妥。':'核对本期新增费用范围。':'先确认是否接纳插单。'));
+ return heading('工作线','查看本周各条线的下一步。做完核查后，继续跟踪未解决的问题。')+grid(left,right);
+}
+function review(){
+ if(!s.done)return heading('复盘与知识','从确认过的事实中提炼方法。')+panel('经营分析仍在推进',box('说明尚未备妥','可以回看已有材料。请先完成核对，再判断哪些做法值得复用。')+buttons(page('查看依据',2),page(s.stage==='accepted'?'继续核查':'返回今日',s.stage==='accepted'?1:0,'primary')));
+ const left=panel('11 月成本差异　<small>私人复盘</small>',item('当时的取舍','15:30 前要备妥差异说明。排班移至周四 '+s.hour+'，周五截止不变。')+
+ item('判断发生了什么变化','原表上升 12%，确认同范围后为 2%。'+amounts,tag('已备妥'))+
+ item('本次要改进的做法','出表前核对新增费用及比较口径，在下次月结检查每项调整是否有依据。',tag(s.proof?'已验证':s.follow?'待验证':'待安排',!s.proof))+
+ (s.follow?'<p class="inside">下次月结检查已安排。'+(s.proof?'示例核对表已附全部调整依据。只确认检查步骤有效，成本成因另行跟进。':'行动完成后仍需核查效果。')+'</p>':buttons(go('安排下次月结检查','follow')))+
+ '<details><summary>查看本次三处来源</summary>'+sources()+'</details>');
+ const right=panel(s.next?'下个月再次分析':s.linked?'已引用现有笔记':'可复用的方法',
+ box('跨期比较先核对纳入范围','适用于不同期间同一指标的比较。下次先检查范围和版本，再解释数字变化。')+
+ (!s.draft?buttons(go('提炼经验草稿','write','primary')):
+ '<dl><dt>核对清单</dt><dd>核实期间和单位，核查新增或排除项，保留调整证据，再算可比差额。</dd><dt>例外</dt><dd>范围无法统一时只列差异，暂停归因。</dd><dt>依据</dt><dd>11 月核查记录 · 费用表第 2 版</dd></dl>'+
+ item('月结检查.md','已有笔记 · 经营分析 / 月结检查 / 口径核对',tag(s.linked?'已关联':'相似笔记'))+
+ (!s.linked?buttons(go('仅引用已有笔记','link','primary')):!s.next?buttons(go('模拟下次月结','next','primary')):
+ box('再次使用时，重新核对本期数字','调出上期方法和依据。上个月的 10,000 元调整没有带入本期。')+
+ (!s.follow?buttons(go('补排验证动作','follow')):s.proof?'<p class="status">已记录验证结果。未改动知识库原文。</p>':buttons(go('模拟核实已附全部调整依据','verify','primary')))))+
+ '<p class="inside">仅模拟草稿和笔记引用，未连接真实知识库。</p>',true);
+ return heading('复盘与知识','留下判断的依据和适用条件，让下次月结少一次返工。')+grid(left,right);
+}
+function render(){
+ byId('nav').innerHTML=['今日','工作线','收集箱','复盘与知识'].map((n,i)=>page(n,i,s.page===i?'on':'')).join('');
+ byId('tabs').innerHTML='<span>体验情景</span>'+['01　临时插单','02　锁定冲突','03　经验复用'].map((n,i)=>go(n,'scene',s.scenario===i?'on':'',i)).join('');
+ byId('main').innerHTML=[today,lines,inbox,review][s.page]();
+ document.title=['今日','工作线','收集箱','复盘与知识'][s.page]+' · 实验室个人工作台 | 交互原型';
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-do]'); if(!el)return;
+ const old=s.page;
+ s=transition(s,el.dataset.do,el.dataset.value);
+ render();
+ if(old!==s.page||el.dataset.do==='scene'||el.dataset.do==='reset')window.scrollTo(0,0);
+});
+document.addEventListener('change',e=>{if(e.target.id==='hour')s=transition(s,'move',e.target.value)});
+render();
+</script>
+</html>

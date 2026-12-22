@@ -1,0 +1,334 @@
+.att-root {
+  display: grid;
+  gap: 20px;
+  color: var(--ink);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.att-root h1,
+.att-root h2 {
+  margin: 0;
+  font-weight: 630;
+}
+.att-root h1 {
+  font-size: 24px;
+}
+.att-root h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+}
+.att-root h2 svg,
+.att-result,
+.att-origin {
+  color: var(--accent);
+}
+.att-root small,
+.att-form small,
+.att-hint,
+.att-root header > span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.att-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.att-inbox {
+  grid-template-columns: minmax(285px, 2fr) minmax(0, 3fr);
+}
+.att-panel {
+  min-width: 0;
+  padding: 21px 23px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.att-panel > .ant-alert {
+  margin-top: 12px;
+}
+.att-line,
+.att-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+.att-line > strong {
+  flex: 1;
+  min-width: 100px;
+}
+.att-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.att-scope .ant-select {
+  width: 260px;
+  max-width: 100%;
+}
+.att-form .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+.att-entry .att-linked {
+  display: block;
+  width: fit-content;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.att-entry .att-linked:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .att-scope {
+    width: 100%;
+  }
+  .att-scope .ant-select {
+    flex: 1 1 140px;
+  }
+}
+.att-entry {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.att-entry:first-child,
+.ant-tabs + .att-entry {
+  border: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.att-entry strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.att-entry p,
+.att-source,
+.att-cite {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+.att-entry p:not(.att-result, .att-warm),
+.att-empty,
+.att-hint,
+.att-cite {
+  color: var(--ink-2);
+}
+.att-source,
+.att-cite {
+  max-height: 44vh;
+  overflow-y: auto;
+}
+.att-hint {
+  line-height: 1.7;
+  margin: 14px 0;
+}
+.att-controls {
+  justify-content: flex-start;
+  gap: 8px 13px;
+  margin-top: 12px;
+}
+.att-controls span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.att-controls span:not(.att-warm, .ant-btn span) {
+  color: var(--ink-2);
+}
+.att-warm {
+  color: #98551b;
+}
+.att-empty {
+  text-align: center;
+  margin: 40px auto;
+  font-size: 14px;
+}
+.att-form {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.att-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.att-form .att-cols {
+  gap: 12px;
+}
+.att-suggestions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+.att-suggestions button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px 10px;
+  min-height: 36px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  font: inherit;
+}
+.att-suggestions button:hover,
+.att-suggestions button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.att-suggestions b {
+  font-size: 12px;
+  margin-left: auto;
+}
+.att-highlight {
+  background: #eff8f5;
+  border-radius: 8px;
+  padding: 13px;
+}
+.att-origin {
+  display: block;
+  font: inherit;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.att-origin:hover {
+  text-decoration: underline;
+}
+.att-cite:not(:empty) {
+  padding-left: 12px;
+  border-left: 2px solid #b7ccc4;
+}
+@media (max-width: 1010px) {
+  .att-root .att-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .att-panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 500px) {
+  .att-form .att-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.att-cols.att-meetings {
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2.3fr);
+}
+.att-meeting,
+.att-meeting-ref {
+  width: 100%;
+  padding: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  margin-top: 9px;
+}
+.att-meeting {
+  display: grid;
+  gap: 4px;
+}
+.att-meeting-ref {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f3f7f6;
+  color: var(--accent);
+}
+.att-meeting-ref small {
+  flex: none;
+}
+.att-meeting.current,
+.att-meeting:hover,
+.att-meeting-ref:hover {
+  color: var(--accent);
+  background: #e2f2ea;
+}
+.att-meetings h2 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .att-cols.att-meetings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.att-evidence {
+  max-height: 24vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.att-form .att-evidence label {
+  display: inline-flex;
+  gap: 0;
+  align-items: flex-start;
+}
+.att-evidence .att-cite {
+  margin-bottom: 10px;
+}
+.att-signals {
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.att-signal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.att-signal-filters .ant-select {
+  flex: 1 1 134px;
+  min-width: 0;
+}
+.att-signals .att-origin {
+  width: 100%;
+  line-height: 1.6;
+}
+.att-form .att-highlight {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .att-signals .att-controls {
+    gap: 6px;
+  }
+  .att-signals .att-controls .ant-btn {
+    padding-inline: 8px;
+  }
+  .att-inbox .att-form .ant-btn-dashed {
+    white-space: normal;
+    height: auto;
+  }
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# 只把本项目的本地 MCP 服务传给本次 Codex CLI。不会注册全局服务或修改信任设置。
+set -euo pipefail
+cd "$(dirname "$0")"
+ROOT="$(pwd -P)"
+case "${1:-}" in
+    "") set -- ;;
+    --check) set -- mcp get lab_workbench --json ;;
+    *) echo "用法：./codex-workbench [--check]" >&2; exit 2 ;;
+esac
+exec codex -c "mcp_servers.lab_workbench.command=\"$ROOT/v2/wb\"" \
+  -c 'mcp_servers.lab_workbench.args=["agent","mcp"]' \
+  -c 'mcp_servers.lab_workbench.startup_timeout_sec=20' \
+  -c 'mcp_servers.lab_workbench.tool_timeout_sec=40' "$@"

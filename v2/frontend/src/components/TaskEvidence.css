@@ -1,0 +1,33 @@
+.task-evidence {
+  margin-bottom: 18px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.task-evidence > button {
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin-right: 12px;
+}
+.task-evidence article {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.task-evidence small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.task-evidence blockquote {
+  white-space: pre-wrap;
+  margin: 8px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  max-height: 12em;
+  overflow-y: auto;
+}

@@ -1,0 +1,67 @@
+.dep-section {
+  margin-top: -10px;
+}
+.dep-section > span,
+.dependency-hint,
+.dep-editor small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.dep-section .dep-wait {
+  color: var(--warn);
+}
+.dep-content,
+.dep-editor,
+.dep-refs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dep-content,
+.dep-editor {
+  padding: 12px 0 6px;
+}
+.dep-content {
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.dep-content > .ant-btn {
+  justify-self: start;
+}
+.dep-refs {
+  gap: 5px;
+}
+.dep-refs a {
+  color: var(--accent);
+  width: fit-content;
+  max-width: 100%;
+}
+.dep-refs a:hover span {
+  text-decoration: underline;
+}
+.dep-refs small {
+  color: var(--ink-2);
+}
+.dep-editor p {
+  margin: 0;
+}
+.dep-changes {
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13px;
+  border-radius: 8px;
+}
+.dep-editor .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+.dep-editor .ant-select-selection-item {
+  max-width: 100%;
+}
+.dependency-hint {
+  margin: -8px 0 14px;
+}

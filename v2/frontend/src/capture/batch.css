@@ -1,0 +1,218 @@
+.batch-dialog .ant-modal-body {
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+  padding: 8px 5px;
+  margin-inline: -5px;
+  overscroll-behavior: contain;
+}
+.batch-heading,
+.batch-actions,
+.batch-matter,
+.batch-tools,
+.batch-fill,
+.batch-result strong,
+.batch-result > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.batch-heading svg,
+.batch-result strong {
+  color: var(--accent);
+}
+.batch-actions {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.batch-matter {
+  margin: 6px 0 18px;
+}
+.batch-matter .matter-picker {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.batch-editor label,
+.batch-matter label {
+  font-weight: 500;
+  color: var(--ink);
+}
+.batch-editor textarea.ant-input {
+  margin-top: 6px;
+  line-height: 1.8;
+}
+.batch-editor p,
+.batch-tools,
+.batch-fill,
+.capture-total,
+.batch-labels,
+.batch-result p {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.batch-editor p {
+  margin: 8px 0 0;
+}
+.batch-tools,
+.batch-result > div {
+  justify-content: space-between;
+}
+.batch-tools .ant-btn,
+.batch-fill .ant-btn {
+  font-size: 13px;
+}
+.batch-fill {
+  padding: 8px 12px;
+  margin-top: 10px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+.batch-fill .ant-input-number {
+  width: 72px;
+}
+.batch-rows {
+  margin-top: 12px;
+}
+.batch-columns {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 54px minmax(0, 1fr) 150px 92px 88px;
+  gap: 8px;
+}
+.batch-labels {
+  padding: 4px 0 8px;
+}
+.batch-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.batch-row .ant-input-number,
+.batch-row .ant-picker {
+  width: 100%;
+}
+.batch-origin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  margin-left: 62px;
+  overflow-wrap: anywhere;
+  color: var(--ink-2);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.batch-origin b {
+  font-weight: 500;
+  color: var(--accent);
+}
+.batch-dialog .batch-warn {
+  color: var(--warn);
+}
+.batch-row.omitted .ant-input,
+.batch-row.omitted .ant-picker {
+  background: var(--paper);
+}
+.capture-total {
+  margin-right: auto;
+}
+.batch-result > div {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.batch-result > div span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+@media (max-width: 880px) {
+  .desk-tools .batch-trigger {
+    padding-inline: 6px;
+  }
+  .desk-tools .desk-search span {
+    display: none;
+  }
+  .desk-tools .desk-search {
+    max-width: 40px;
+    padding: 8px;
+    justify-content: center;
+  }
+}
+@media (max-width: 720px) {
+  .batch-dialog .ant-modal-container {
+    padding-inline: 16px;
+  }
+  .batch-columns {
+    grid-template-columns: minmax(128px, 1.6fr) minmax(62px, 1fr) minmax(54px, 0.8fr);
+    gap: 7px;
+  }
+  .batch-columns .ant-checkbox-wrapper {
+    grid-column: 1;
+    grid-row: 1;
+    width: 46px;
+    font-size: 13px;
+  }
+  .batch-columns > .ant-input {
+    grid-column: 1/-1;
+    grid-row: 1;
+    margin-left: 48px;
+    width: calc(100% - 48px);
+  }
+  .batch-labels {
+    display: none;
+  }
+  .batch-origin {
+    margin-left: 0;
+  }
+  .batch-columns .ant-picker,
+  .batch-columns .ant-select,
+  .batch-columns .ant-input-number {
+    min-width: 0;
+    padding-inline: 5px;
+  }
+  .batch-columns .ant-picker-input input,
+  .batch-columns .ant-input-number-input {
+    font-size: 14px;
+  }
+  .batch-columns .ant-picker-suffix {
+    display: none;
+  }
+  .batch-columns .ant-input-number-input {
+    padding-inline: 0;
+  }
+  .batch-actions .capture-total {
+    order: -1;
+    width: 100%;
+    text-align: left;
+  }
+  .batch-actions .ant-btn {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 460px) {
+  .desk-tools .batch-trigger {
+    font-size: 0;
+    gap: 0;
+    width: 36px;
+    flex: none;
+  }
+  .desk-tools .batch-trigger .ant-btn-icon {
+    font-size: 16px;
+  }
+  .batch-dialog .ant-modal-body {
+    max-height: calc(100dvh - 208px);
+  }
+}
+@media (max-width: 355px) {
+  .desk-tools .ant-btn {
+    padding-inline: 6px;
+  }
+  .desk-tools {
+    gap: 4px;
+  }
+  .batch-actions {
+    gap: 4px;
+  }
+  .batch-actions .ant-btn {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}

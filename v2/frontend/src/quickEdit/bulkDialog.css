@@ -1,0 +1,87 @@
+.bulk-dialog .ant-modal-body {
+  max-height: max(120px, calc(100dvh - 228px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-inline: -6px;
+  padding: 4px 6px;
+}
+.bulk-dialog .ant-modal-footer .ant-alert {
+  margin-bottom: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.bulk-intro,
+.bulk-repeat {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0;
+}
+.bulk-repeat {
+  margin-top: 6px;
+  color: var(--warn);
+}
+.bulk-caption,
+.bulk-preview li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.bulk-caption {
+  margin: 15px 0 7px;
+  font-weight: 550;
+}
+.bulk-caption .ant-checkbox-wrapper {
+  font-weight: 400;
+}
+.bulk-dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  gap: 6px;
+}
+.bulk-dates .ant-btn {
+  padding-inline: 10px;
+}
+.bulk-preview {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 2px 12px;
+  max-height: 142px;
+  overflow: auto;
+  margin: 0;
+}
+.bulk-preview li {
+  padding-block: 7px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.bulk-preview li + li {
+  border-top: 1px solid var(--line);
+}
+.bulk-preview li span {
+  flex: 1 1 130px;
+  overflow-wrap: anywhere;
+}
+.bulk-preview small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.bulk-preview .bulk-changed {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .bulk-dialog .ant-modal-container {
+    padding-inline: 16px;
+  }
+  .bulk-dates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bulk-dates .ant-picker {
+    grid-column: 1/-1;
+  }
+  .bulk-dialog .ant-radio-button-wrapper {
+    padding-inline: 3px;
+  }
+}

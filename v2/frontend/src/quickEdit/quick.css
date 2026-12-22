@@ -1,0 +1,151 @@
+.qe-field,
+.quick-start,
+.quick-bulk,
+.qe-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.qe-field,
+.quick-start {
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 2px 1px;
+  border-radius: 4px;
+  color: var(--ink-2);
+  min-height: 24px;
+  max-width: 100%;
+}
+.qe-field:disabled {
+  cursor: default;
+}
+.qe-field svg,
+.quick-start svg {
+  flex: none;
+}
+.qe-field:not(:disabled):hover,
+.quick-start:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: underline;
+}
+.qe-date span {
+  text-wrap: balance;
+}
+.task-list .qe-field {
+  font-size: 13px;
+}
+.qe-date.overdue {
+  color: var(--danger);
+}
+.qe-rank.high {
+  color: #af4224;
+}
+.qe-rank.high svg {
+  fill: currentColor;
+}
+.qe-field.qe-matter {
+  min-width: 0;
+  max-width: min(180px, 100%);
+}
+.qe-matter span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk-task-meta .qe-field {
+  font-size: 12px;
+  gap: 4px;
+}
+.qe-head {
+  gap: 12px;
+  flex: none;
+}
+.quick-start {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 4px;
+  white-space: nowrap;
+}
+.quick-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: #eaf4ef;
+  color: var(--accent);
+  font-size: 13px;
+  margin: 8px 0;
+}
+.quick-bulk > span {
+  margin-right: auto;
+}
+.quick-bulk .ant-btn {
+  padding-inline: 8px;
+  height: 30px;
+  font-size: 13px;
+}
+.desk-task.qe-selected,
+.task-list .qe-selected td {
+  background: #f3faf6;
+}
+.qe-task-head {
+  flex-wrap: wrap;
+}
+.qe-task-head .quick-start {
+  margin-left: auto;
+}
+.qe-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+.qe-editor > span {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+@container actions (width < 540px) {
+  .qe-head {
+    gap: 5px;
+  }
+  .qe-head .quick-start svg {
+    display: none;
+  }
+  .action-controls .action-order > span:not(.ant-btn-icon) {
+    display: none;
+  }
+  .desk-task-meta .qe-matter {
+    max-width: min(134px, 100%);
+  }
+}
+@container actions (width < 370px) {
+  .action-folio .quick-bulk {
+    padding-inline: 5px;
+    gap: 5px;
+  }
+  .quick-bulk .ant-btn {
+    padding-inline: 6px;
+  }
+  .desk-task .desk-task-meta {
+    gap: 1px 6px;
+  }
+  .desk-task-meta .qe-field {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .qe-task-head .page-note {
+    display: none;
+  }
+  .task-list .compact-task .qe-field {
+    font-size: 12px;
+  }
+}

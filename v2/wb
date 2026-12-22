@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# 智能体只使用 wb agent 的受限工具。保留原有独立命令供本人手动使用。
+set -euo pipefail
+umask 077
+unset DJANGO_SETTINGS_MODULE DJANGO_DEBUG
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+if [[ "${1:-}" == agent && "${2:-}" == mcp ]]; then
+    if [[ ! -x "$ROOT/agent/.venv/bin/python" ]]; then
+        echo "请先在 v2/agent 中安装 MCP 运行环境，见 v2/README.md。" >&2
+        exit 2
+    fi
+    shift 2
+    exec "$ROOT/agent/.venv/bin/python" -I -B "$ROOT/agent/server.py" "$@"
+fi
+APP="$HOME/Library/Application Support/LabWorkbench-v2"
+if [[ -f "$APP/source" && "$(cat "$APP/source")" == "$ROOT" ]]; then
+  if [[ -e "$ROOT/data" || -L "$ROOT/data" ]]; then echo "存在两个日常目录，请先核对。"; exit 2; fi
+  ROOT="$APP"
+fi
+export WORKBENCH_DATA_DIR="$ROOT/data" WORKBENCH_DEMO=0
+if [[ -L "$ROOT/data" || -L "$ROOT/data/db.sqlite3" || ! -f "$ROOT/data/db.sqlite3" ]]; then
+    echo "此入口仅操作 v2 日常库。请检查数据目录，首次使用须先启动日常工作台。" >&2
+    exit 2
+fi
+cd "$ROOT/backend"
+if [[ "${1:-}" == agent ]]; then
+    if [[ ! -s "$ROOT/data/db.sqlite3" || ! -f apps/tracker/agent_tools.py ]]; then
+        echo "请先启动更新后的 v2 工作台，完成数据库升级。" >&2
+        exit 2
+    fi
+    # 此分支不签发网页确认凭据，不读取或创建日常签名密钥。
+    shift
+    export DJANGO_SETTINGS_MODULE=config.settings
+    unset PYTHONPATH PYTHONHOME
+    exec .venv/bin/python -B -s -c 'import django,os,secrets,sys; os.environ["DJANGO_SECRET_KEY"]=secrets.token_urlsafe(48); django.setup(); from apps.tracker.agent_tools import main; sys.exit(main(sys.argv[1:], sys.stdin.buffer))' "$@"
+fi
+exec .venv/bin/python -m apps.tracker.wb "$@"

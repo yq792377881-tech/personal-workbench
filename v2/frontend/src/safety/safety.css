@@ -1,0 +1,146 @@
+.safety,
+.safety-dialog .ant-modal-body {
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.safety header,
+.safety .folio-head,
+.safety-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.safety header {
+  margin-bottom: 20px;
+}
+.safety h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.safety-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.safety .folio h2 {
+  gap: 8px;
+}
+.safety .ant-input-affix-wrapper {
+  min-height: 36px;
+}
+.safety-filter {
+  margin: 12px 0;
+  justify-content: start;
+  gap: 4px;
+}
+.safety-filter button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  border: none;
+  padding: 6px 10px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.safety-filter button:hover {
+  background: var(--paper);
+}
+.safety-filter button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.safety-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.safety-row:last-child {
+  padding-bottom: 0;
+}
+.safety-row small {
+  display: block;
+  margin: 0;
+}
+.safety-row .safety-title,
+.safety-row .safety-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.safety-row .safety-title {
+  font-size: 15px;
+}
+.safety-row .safety-file {
+  font-family: var(--mono);
+}
+.safety-row .safety-ok,
+.safety a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.safety-empty,
+.safety-policy {
+  padding: 14px 16px;
+  background: var(--paper);
+  border-radius: 10px;
+  color: var(--ink-2);
+  margin: 0;
+  font-size: 13px;
+}
+.safety-policy,
+.safety-notice {
+  margin-bottom: 14px;
+}
+.safety-policy strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.safety-policy p {
+  margin: 6px 0 0;
+}
+.safety-dialog ul {
+  padding-left: 20px;
+}
+.safety-dialog .ant-modal-body {
+  max-height: 56vh;
+  overflow-y: auto;
+}
+@media (max-width: 1050px) {
+  .safety-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .safety .folio {
+    padding: 16px 14px;
+  }
+  .safety .folio-head {
+    gap: 8px;
+  }
+  .safety header {
+    margin-bottom: 14px;
+  }
+  .safety .ant-btn {
+    min-height: 36px;
+    padding-inline: 11px;
+  }
+  .safety-filter button {
+    min-height: 36px;
+    padding-inline: 8px;
+  }
+}

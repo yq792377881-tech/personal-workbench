@@ -1,0 +1,209 @@
+.effort {
+  overflow-wrap: anywhere;
+}
+.ef-between,
+.ef-inline,
+.ef-key,
+.ef-bar span,
+.ef-quick,
+.goal-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ef-between,
+.ef-quick,
+.goal-time {
+  justify-content: space-between;
+}
+.effort h1 {
+  font-size: 26px;
+  margin: 0;
+}
+.effort header a,
+.effort .ant-btn-link,
+.ef-switch a {
+  font-size: 14px;
+}
+.ef-switch {
+  margin: 18px 0;
+}
+.ef-switch .ant-segmented-item-label {
+  padding-inline: 20px;
+}
+.folio.ef-stats {
+  background: #e3f0eb;
+  border-color: transparent;
+  margin-bottom: 18px;
+}
+.ef-stats strong {
+  font: 500 14px var(--mono);
+  color: var(--accent);
+}
+.ef-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.ef-values b {
+  display: block;
+  font: 500 clamp(19px, 1.75vw, 26px)/1.5 var(--mono);
+  color: var(--accent);
+  margin-top: 5px;
+}
+.ef-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 18px;
+  align-items: start;
+}
+.ef-key {
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.ef-key span:before,
+.ef-bar i {
+  background: #91a3af;
+  border-radius: 2px;
+}
+.ef-key span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+.ef-key span:nth-child(2):before,
+.ef-bar span:last-child i {
+  background: var(--accent);
+}
+.ef-key small {
+  margin: 0 0 0 auto;
+}
+.ef-bar,
+.ef-chip {
+  font: inherit;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  border: none;
+  padding: 12px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.ef-chip {
+  font-size: 13px;
+  margin: 0 8px 10px 0;
+  padding: 6px 10px;
+  max-width: 100%;
+}
+.ef-bar {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  background: #f7f9f8;
+}
+.ef-bar[aria-pressed="true"],
+.ef-bar:hover,
+.ef-chip {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ef-bar strong,
+.ef-row strong,
+.ef-row a {
+  font-weight: 550;
+  font-size: 15px;
+}
+.ef-bar span {
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  margin: 4px 0;
+  gap: 6px;
+}
+.ef-bar i {
+  display: block;
+  height: 8px;
+}
+.ef-bar b {
+  font: 500 13px/1.45 var(--mono);
+  text-align: right;
+}
+.ef-row {
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.ef-row:last-child {
+  padding-bottom: 0;
+}
+.ef-row small {
+  display: block;
+  font-size: 13px;
+}
+.ef-row a {
+  color: var(--ink);
+}
+.ef-row a:hover {
+  text-decoration: underline;
+}
+.ef-row details {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.ef-row .ef-late {
+  color: var(--warn);
+}
+.ef-row summary {
+  cursor: pointer;
+}
+.ef-row p {
+  margin: 5px 0;
+}
+.ef-quick,
+.goal-time {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 0 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-2);
+}
+.goal-time {
+  margin: 16px 0 0;
+}
+.ef-quick .ant-btn {
+  font-size: 13px;
+}
+@media (max-width: 1030px) {
+  .ef-grid {
+    grid-template-columns: 1fr;
+  }
+  .ef-inline {
+    gap: 6px;
+  }
+  .ef-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .ef-values b {
+    font-size: 17px;
+  }
+  .ef-inline .ant-picker {
+    width: 131px;
+  }
+  .ef-switch .ant-btn {
+    padding-inline: 8px;
+  }
+  .ef-row small {
+    font-size: 12px;
+  }
+}

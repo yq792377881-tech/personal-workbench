@@ -1,0 +1,193 @@
+.wf-strip,
+.wf-head,
+.wf-row,
+.wf-open,
+.wf-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wf-strip,
+.wf-head,
+.wf-row {
+  justify-content: space-between;
+}
+.wf-strip,
+.wf-note {
+  background: #edf6f1;
+  border-radius: 12px;
+  padding: 14px 17px;
+}
+.wf-strip {
+  gap: 12px;
+}
+.wf-label {
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.wf-label span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.wf-label span + span::before {
+  content: "·";
+  color: var(--ink-3);
+  margin-right: 7px;
+}
+.wf-bad {
+  color: #974917;
+}
+.wf-open,
+.wf-table button {
+  cursor: pointer;
+  font: inherit;
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  padding: 0;
+}
+.wf-open {
+  border: 1px solid #bed6cc;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+  flex: none;
+}
+.wf-open:hover,
+.wf-open:focus-visible {
+  background: white;
+}
+.wf-body {
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.wf-body section,
+.wf-body details {
+  margin-top: 22px;
+}
+.wf-body h3,
+.wf-body summary {
+  font-size: 16px;
+  font-weight: 620;
+  margin: 0;
+}
+.wf-body summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.wf-note strong {
+  font-size: 16px;
+}
+.wf-body small,
+.wf-body p,
+.wf-row-main span {
+  display: block;
+  margin: 3px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.wf-row {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 12px 0;
+  align-items: flex-start;
+}
+.wf-row-main {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.wf-row-main span {
+  display: inline;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.wf-row-main a {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 15px;
+}
+.wf-row-main a:hover,
+.wf-table button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wf-explain {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.wf-explain b {
+  font-weight: 600;
+}
+.wf-table table {
+  font-size: 13px;
+  width: 100%;
+  text-align: right;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.wf-table td,
+.wf-table th {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.wf-table th {
+  text-align: right;
+  font-weight: 500;
+}
+.wf-table thead {
+  background: #f3f6f5;
+  color: var(--ink-2);
+}
+.wf-meter > div {
+  height: 4px;
+  background: var(--line-soft);
+  border-radius: 6px;
+  margin-top: 3px;
+}
+.wf-meter i {
+  display: block;
+  height: 100%;
+  background: #388577;
+  border-radius: 6px;
+}
+.wf-table th:last-child {
+  width: 25%;
+}
+.wf-table th:first-child {
+  text-align: left;
+  width: 16%;
+}
+.wf-table button {
+  font-weight: 600;
+}
+.wf-table td.wf-bad {
+  background: #fff4e9;
+  font-weight: 600;
+}
+.wp-miss .wf-head button,
+.wp-move .wf-head button {
+  height: auto;
+  padding: 0;
+}
+@media (max-width: 510px) {
+  .wf-table td,
+  .wf-table th {
+    font-size: 12px;
+    padding: 7px 2px;
+  }
+  .wf-strip,
+  .wf-note {
+    padding: 12px;
+  }
+  .wf-row-main {
+    flex-basis: 148px;
+  }
+  .wf-label {
+    gap: 5px;
+  }
+}

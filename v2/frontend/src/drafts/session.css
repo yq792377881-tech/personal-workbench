@@ -1,0 +1,23 @@
+.draft-status {
+  margin-inline-end: auto;
+  text-align: start;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.draft-status[role="alert"] {
+  color: var(--danger);
+}
+.draft-summary {
+  color: var(--ink-2);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  max-height: 8em;
+  overflow-y: auto;
+}
+@media (max-width: 480px) {
+  .record-actions .draft-status,
+  .capture-footer .draft-status {
+    flex-basis: 100%;
+  }
+}

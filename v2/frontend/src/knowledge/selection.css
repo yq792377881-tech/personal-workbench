@@ -1,0 +1,74 @@
+.kn-selection {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.kn-selection > small {
+  display: block;
+  margin-top: 7px;
+}
+.kn-selection-dialog .ant-modal-body {
+  overflow: auto;
+  max-height: 62dvh;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.kn-selection-dialog .kn-actions {
+  justify-content: flex-end;
+}
+.kn-selection-dialog p,
+.kn-selection-status {
+  margin: 4px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.kn-selection-dialog [role="alert"] {
+  color: var(--warn);
+}
+.kn-selection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--accent);
+}
+.kn-selection-dialog ol {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+.kn-selection-dialog li {
+  border-top: 1px solid var(--line-soft);
+  padding: 12px 0;
+}
+.kn-selection-dialog blockquote {
+  white-space: pre-wrap;
+  margin: 6px 0 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.kn-selection-dialog textarea {
+  display: block;
+  width: 100%;
+  height: 37dvh;
+  margin: 12px 0 6px;
+  padding: 12px;
+  font: inherit;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+  outline-color: var(--accent);
+}
+@media (max-width: 520px) {
+  .kn-selection-dialog .kn-actions {
+    gap: 6px;
+  }
+  .kn-selection-dialog .kn-actions .ant-btn {
+    padding-inline: 9px;
+    flex: auto;
+  }
+}

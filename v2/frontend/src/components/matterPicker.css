@@ -1,0 +1,46 @@
+.matter-picker {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  min-width: 0;
+}
+.matter-picker .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+.matter-picker.matter-compact {
+  width: 195px;
+  max-width: 100%;
+}
+.matter-create-fields,
+.matter-matches {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--ink-2);
+}
+.matter-create-fields {
+  margin: 14px 0;
+}
+.matter-create-fields small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.matter-create-fields small[role="alert"] {
+  color: var(--danger);
+}
+.matter-matches button {
+  cursor: pointer;
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 7px;
+  color: var(--accent);
+  text-align: left;
+  font: inherit;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.matter-matches button:hover {
+  text-decoration: underline;
+}

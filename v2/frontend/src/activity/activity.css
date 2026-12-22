@@ -1,0 +1,56 @@
+.activity-form {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+  max-height: calc(100dvh - 186px);
+  overflow-y: auto;
+}
+.activity-form label {
+  display: grid;
+  gap: 5px;
+}
+.activity-form small {
+  color: var(--ink-2);
+  line-height: 1.6;
+  font-size: 13px;
+  display: block;
+}
+.activity-footer,
+.reminder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.activity-footer > :nth-last-child(3) {
+  margin-right: auto;
+}
+.reminder-row {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.reminder-row > div {
+  min-width: 130px;
+  flex: 1;
+}
+@media (max-width: 540px) {
+  .desk-tools .note-trigger {
+    font-size: 0;
+    gap: 0;
+    width: 36px;
+    flex: none;
+  }
+  .desk-tools .note-trigger .ant-btn-icon {
+    font-size: 16px;
+  }
+  .desk-tools .ant-badge .ant-btn {
+    width: 32px;
+    padding-inline: 0;
+  }
+  .activity-footer .ant-btn {
+    padding-inline: 9px;
+  }
+}

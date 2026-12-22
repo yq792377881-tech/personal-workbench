@@ -1,0 +1,176 @@
+/* 由 Ant Design 负责挂载、退场和焦点恢复。只覆盖动效曲线，不额外设置卸载计时器。 */
+:root {
+  --desk-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes desk-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes desk-leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(3px) scale(0.99);
+  }
+}
+@keyframes desk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes desk-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes desk-change {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ant-modal-root .ant-modal:is(.ant-zoom-appear-active, .ant-zoom-enter-active) {
+  animation: desk-enter 210ms var(--desk-out) both;
+  transform-origin: center !important;
+}
+.ant-modal-root .ant-modal.ant-zoom-leave-active {
+  animation: desk-leave 145ms ease-in both;
+  transform-origin: center !important;
+}
+.ant-modal-root .ant-modal-mask.ant-fade-leave-active {
+  animation-duration: 140ms;
+}
+body:has(.ant-modal-wrap:not([style*="display: none"])) :is(.shell, .shell .content, .shell .nav) {
+  overflow: hidden;
+}
+.shell
+  :is(
+    .rail-link,
+    .desk-task,
+    .week-switch button,
+    .action-tabs button,
+    .row-plan,
+    .today-before,
+    .focus-switch button,
+    .day-panels button,
+    .day-confirmation button
+  ) {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 160ms var(--desk-out);
+}
+.shell .ant-btn,
+.ant-modal .ant-btn,
+.shell .ant-select,
+.ant-modal .ant-select {
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+}
+.home .has-order-warning {
+  min-height: 80px;
+}
+@media (max-width: 380px) {
+  .home .has-order-warning {
+    min-height: 102px;
+  }
+}
+.home :is(.suggestion-copy, .day-confirmation) {
+  animation: desk-change 200ms var(--desk-out);
+}
+.home .day-scale {
+  animation: desk-fade-in 180ms ease-out;
+}
+.home .just-booked {
+  animation: desk-change 220ms var(--desk-out);
+}
+@media (max-width: 930px) {
+  .home :is(.action-folio, .agenda) {
+    animation: desk-change 180ms var(--desk-out);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home
+    :is(
+      .row-plan,
+      .today-before,
+      .focus-switch button,
+      .day-panels button,
+      .week-switch button,
+      .day-confirmation button
+    ):active {
+    transform: scale(0.97);
+    transition-duration: 65ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home :is(.suggestion-copy, .day-confirmation, .just-booked, .action-folio, .agenda, .day-scale) {
+    animation: desk-fade-in 140ms ease-out;
+  }
+  .ant-modal-root .ant-modal:is(.ant-zoom-appear-active, .ant-zoom-enter-active),
+  :is(
+    .ant-select-dropdown,
+    .ant-dropdown,
+    .ant-picker-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-message-notice-wrapper
+  ):is([class*="-appear-active"], [class*="-enter-active"]) {
+    animation: desk-fade-in 140ms ease-out !important;
+    transform: none !important;
+  }
+  .ant-modal-root .ant-modal.ant-zoom-leave-active,
+  :is(
+    .ant-select-dropdown,
+    .ant-dropdown,
+    .ant-picker-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-message-notice-wrapper
+  )[class*="-leave-active"] {
+    animation: desk-fade-out 120ms ease-in !important;
+    transform: none !important;
+  }
+  .ant-modal-root .ant-modal-mask.ant-fade-leave-active {
+    animation-duration: 120ms;
+  }
+  .ant-wave {
+    display: none;
+  }
+}
+.shell .desk-mobile-menu:active,
+.shell .desk-mobile-menu[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ant-modal .anticon-spin,
+  .ant-modal .anticon-spin svg,
+  .ant-modal .ant-btn-loading-icon,
+  .ant-modal .anticon-loading {
+    animation: none !important;
+  }
+  .ant-modal .ant-btn-loading-icon {
+    transition-property: opacity !important;
+  }
+}

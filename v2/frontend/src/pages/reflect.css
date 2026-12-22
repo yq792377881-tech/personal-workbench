@@ -1,0 +1,135 @@
+.reflect-tools,
+.reflect-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reflect-tools {
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.reflect-tools input {
+  color: var(--ink);
+  font: 500 14px var(--mono);
+  height: 32px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 8px;
+  max-width: 100%;
+}
+.reflect-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 20px 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 14px;
+  gap: 12px 0;
+  margin-bottom: 18px;
+}
+.reflect-totals div {
+  padding: 0 21px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.reflect-totals div:first-child {
+  border: 0;
+}
+.reflect-totals span {
+  font-size: 13px;
+}
+.reflect-totals b {
+  display: block;
+  margin-top: 5px;
+  font: 500 25px var(--mono);
+}
+.reflect-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(315px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.reflect-row {
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-soft);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.reflect-row p,
+.reflect-preview p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 3px 0 6px;
+  color: var(--ink-2);
+}
+.reflect-row p {
+  max-height: 140px;
+  overflow: auto;
+}
+.reflect-row strong {
+  font-weight: 550;
+}
+.reflect-layout .reflect-scope {
+  font-size: 13px;
+  margin: -5px 0 12px;
+}
+.reflect-row a,
+.reflect-write .hint,
+.reflect-layout > .daily-stack > .hint {
+  font-size: 13px;
+}
+.reflect-write {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+}
+.reflect-write label {
+  display: block;
+  margin-top: 14px;
+}
+.reflect-write textarea {
+  margin-top: 6px;
+}
+.reflect-write .ant-btn-link {
+  margin: 3px 0 10px;
+  padding: 0;
+}
+.reflect-preview {
+  margin: 15px 0;
+  max-height: 55vh;
+  overflow: auto;
+}
+.reflect-preview p {
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+.reflect-saved {
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 10px;
+}
+@media (max-width: 970px) {
+  .reflect-layout {
+    grid-template-columns: 1fr;
+  }
+  .reflect-write {
+    position: static;
+  }
+}
+@media (max-width: 580px) {
+  .reflect-totals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reflect-totals div:nth-child(3) {
+    border: 0;
+  }
+  .reflect-tools {
+    gap: 5px;
+  }
+  .reflect-tools input {
+    width: 142px;
+  }
+}

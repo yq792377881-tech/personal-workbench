@@ -1,0 +1,123 @@
+.kn-evidence {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+  container: evidence / inline-size;
+}
+.kn-evidence .kn-actions .ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+}
+.kn-evidence .ant-btn {
+  min-height: 36px;
+}
+.kn-evidence > small,
+.kn-pair small {
+  display: block;
+  margin-top: 8px;
+}
+.kn-evidence-list {
+  max-height: 43vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.kn-evidence-list > div {
+  border-top: 1px solid var(--line-soft);
+  padding: 12px 0;
+  margin-top: 6px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.kn-evidence-list p {
+  margin: 12px 0 4px;
+  color: var(--warn);
+}
+.kn-evidence-list blockquote,
+.kn-pair blockquote {
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 4px 0;
+  font-size: 14px;
+}
+.kn-compare .ant-modal-body {
+  overflow-wrap: anywhere;
+  max-height: 60vh;
+  overflow: auto;
+}
+.kn-compare .kn-actions {
+  justify-content: flex-end;
+}
+.kn-compare p,
+.kn-pair small {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.kn-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.kn-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  border-radius: 9px;
+  padding: 12px 15px;
+  align-items: start;
+}
+.kn-pair small {
+  margin-top: 0;
+}
+.kn-pair blockquote {
+  overflow: auto;
+  max-height: 30vh;
+  margin: 0 0 auto;
+}
+@container evidence (width < 700px) {
+  .kn-evidence .kn-actions .ant-input-affix-wrapper {
+    flex-basis: 100%;
+  }
+}
+@container evidence (width < 385px) {
+  .kn-evidence .kn-actions {
+    gap: 5px;
+  }
+  .kn-evidence .kn-actions .ant-btn {
+    font-size: 13px;
+    padding-inline: 8px;
+    flex-grow: 1;
+  }
+  .kn-evidence .kn-actions .ant-btn-icon {
+    display: none;
+  }
+  .kn-evidence-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    justify-items: start;
+  }
+}
+@media (max-width: 620px) {
+  .kn-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kn-pair blockquote {
+    max-height: 16vh;
+  }
+  .kn-compare .kn-actions {
+    gap: 4px;
+  }
+  .kn-compare .kn-actions .ant-btn {
+    padding-inline: 8px;
+  }
+}

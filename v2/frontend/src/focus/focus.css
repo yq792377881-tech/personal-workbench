@@ -1,0 +1,477 @@
+.zen-sky {
+  --ice: #a9f9ff;
+  --glass: #141e43a8;
+  --rim: 1px solid #cbdaff38;
+  color-scheme: dark;
+  color: #f6f8ff;
+  background:
+    radial-gradient(ellipse at 50% 42%, #181b4899, #0c113142 46%, #040824bf),
+    linear-gradient(#1010334a, #0c12356e 45%, #070923dd),
+    var(--aurora-sky, radial-gradient(ellipse at 80% 35%, #4b68ad, #29205a 50%, #0c1131)) center / cover;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: none;
+  font-size: 14px;
+}
+.zen-sky::backdrop {
+  background: transparent;
+}
+.zen-sky[open] {
+  display: flex;
+  flex-direction: column;
+}
+.zen-sky header,
+.zen-sky header span,
+.zen-sky button,
+.zen-capsule,
+.zen-capsule button,
+.zen-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.zen-sky header {
+  justify-content: space-between;
+  padding: clamp(12px, 3vh, 36px) clamp(16px, 4vw, 68px) 0;
+}
+.zen-sky header span {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.zen-sky header span svg,
+.zen-select svg {
+  color: var(--ice);
+}
+.zen-sky :is(button, input, select),
+.zen-capsule button {
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+.zen-sky :focus-visible,
+.zen-capsule :focus-visible {
+  outline: 2px solid #9cfff3;
+  outline-offset: 3px;
+}
+.zen-sky button,
+.zen-select,
+.zen-durations label {
+  background: var(--glass);
+  border: var(--rim);
+  border-radius: 14px;
+  min-height: 42px;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+.zen-sky button:not(.zen-main):hover:enabled,
+.zen-select:hover,
+.zen-durations label:hover,
+.zen-capsule button:hover {
+  background: #949fe737;
+}
+.zen-sky button:active:enabled {
+  transform: scale(0.97);
+}
+.zen-sky header button {
+  border-radius: 24px;
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: 10px;
+}
+.zen-stage,
+.zen-controls,
+.zen-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.zen-stage {
+  flex: 1;
+  gap: clamp(12px, 3vh, 32px);
+  padding: 10px 16px max(5dvh, env(safe-area-inset-bottom));
+}
+.zen-dial {
+  position: relative;
+  width: min(94vw, clamp(228px, 48dvh, 466px));
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0c112dc9 12%, #1d285283 51%, #8275ff2e 60%, transparent 65%);
+  container-type: inline-size;
+}
+.zen-dial,
+.zen-capsule {
+  --zen-signal: #a7eaff;
+  --zen-start: #b89cff;
+}
+:is(.zen-dial, .zen-capsule)[data-phase="running"] {
+  --zen-signal: #75fff1;
+  --zen-start: #819dff;
+}
+:is(.zen-dial, .zen-capsule)[data-phase="paused"] {
+  --zen-signal: #ffe291;
+  --zen-start: #ffa783;
+}
+:is(.zen-dial, .zen-capsule)[data-phase="complete"] {
+  --zen-signal: #88ffc2;
+  --zen-start: #8eeaff;
+}
+:is(.zen-dial, .zen-capsule)[data-phase="ended"] {
+  --zen-signal: #d3d6ff;
+  --zen-start: #acb4dc;
+}
+.zen-dial > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: var(--zen-signal);
+  pointer-events: none;
+}
+.zen-dial .zen-marks {
+  stroke: #d6ebff;
+}
+.zen-dial .zen-hand {
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.zen-dial[data-phase] > svg > circle:first-of-type {
+  animation: none;
+}
+.zen-dial span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--zen-signal);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  font-size: clamp(13px, 4cqw, 18px);
+}
+.zen-dial strong {
+  font: 400 18cqw/1.38 var(--mono);
+  letter-spacing: -0.055em;
+  text-indent: -0.055em;
+  color: white;
+  text-shadow: 0 0 26px #8cd2ff61;
+}
+.zen-dial small {
+  color: #c2d1ef;
+  font-size: clamp(12px, 3.45cqw, 16px);
+  letter-spacing: 0.11em;
+}
+.zen-arc {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 68%, transparent));
+}
+.zen-dot {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.zen-controls {
+  gap: 14px;
+  width: min(100%, 388px);
+  text-align: center;
+}
+.zen-controls small {
+  color: #c0ccea;
+  font-size: 12px;
+  letter-spacing: 0.025em;
+}
+.zen-controls small[role="alert"] {
+  color: #ffceba;
+}
+.zen-controls small button {
+  display: inline;
+  min-height: auto;
+  border: none;
+  padding: 2px 6px;
+}
+.zen-task {
+  font-size: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.zen-select {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.zen-sky .zen-select select {
+  appearance: none;
+  border-radius: inherit;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  padding-inline: 40px;
+  text-align: center;
+  text-align-last: center;
+  text-overflow: ellipsis;
+}
+.zen-select option {
+  color: white;
+  background: #121a3d;
+}
+.zen-select svg {
+  position: absolute;
+  pointer-events: none;
+}
+.zen-select svg:first-child {
+  left: 15px;
+}
+.zen-select svg:last-child {
+  right: 15px;
+}
+.zen-durations {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) minmax(73px, 1.55fr);
+  gap: 6px;
+}
+.zen-durations button,
+.zen-durations label {
+  font-size: 13px;
+  border-radius: 12px;
+}
+.zen-durations button[aria-pressed="true"],
+.zen-durations .zen-custom,
+.zen-durations label:focus-within {
+  color: var(--ice);
+  border-color: #90ebfaab;
+  background: #6ab4de30;
+}
+.zen-durations label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  color: #c5d5f4;
+}
+.zen-sky .zen-durations input {
+  font: 500 14px var(--mono);
+  width: 3.5ch;
+  text-align: center;
+  cursor: text;
+  color: #fff;
+  border-bottom: 1px solid #cddbff77;
+  appearance: textfield;
+}
+.zen-durations label:not(.zen-custom) input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+}
+.zen-durations input::placeholder {
+  color: #d6e0ff;
+  font: 13px sans-serif;
+}
+.zen-durations input::-webkit-inner-spin-button,
+.zen-durations input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.zen-row {
+  width: 100%;
+  gap: 14px;
+}
+.zen-row button {
+  min-height: 49px;
+  border-radius: 32px;
+  width: 112px;
+}
+.zen-sky button.zen-main {
+  border: none;
+  color: #101937;
+  width: min(100%, 200px);
+  background: linear-gradient(108deg, #a0fbf2, #a6dbff 48%, #c7b7ff);
+  box-shadow:
+    0 8px 30px #648bfc47,
+    inset 0 1px 0 #ffffffbd;
+  min-height: 49px;
+  margin-block: 8px 2px;
+  border-radius: 32px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.065em;
+}
+.zen-sky .zen-row button.zen-main {
+  width: 155px;
+  margin: 0;
+}
+.zen-sky button.zen-main:hover:enabled {
+  box-shadow: 0 8px 36px #8aa5ff85;
+  filter: brightness(1.07);
+}
+.zen-sky button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.zen-capsule {
+  position: fixed;
+  z-index: 90;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 18px;
+  background: linear-gradient(110deg, #111c42, #372e68);
+  border: 1px solid #899ce77a;
+  box-shadow: 0 5px 22px #111f4738;
+  border-radius: 32px;
+  color: #fff;
+  font-size: 13px;
+  gap: 0;
+}
+.zen-capsule.zen-left {
+  left: 18px;
+  right: auto;
+}
+.zen-capsule b {
+  font: 500 14px var(--mono);
+  color: var(--zen-signal);
+}
+.zen-mini {
+  display: grid;
+  place-items: center;
+  color: var(--zen-signal);
+}
+.zen-mini svg {
+  grid-area: 1 / 1;
+}
+.zen-mini svg:first-child {
+  width: 29px;
+  height: 29px;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 40%, transparent));
+}
+.zen-capsule button {
+  height: 42px;
+  padding: 0 13px;
+  border-radius: inherit;
+}
+.zen-capsule button:last-child {
+  color: #bac9fd;
+}
+@keyframes zen-tick {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+@keyframes zen-complete {
+  from {
+    opacity: 0.85;
+    transform: scale(0.83);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@keyframes zen-prepare {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes zen-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes zen-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zen-stage,
+  .zen-capsule {
+    animation: zen-arrive 0.36s ease-out;
+  }
+  .zen-dial[data-phase="ready"] .zen-arc {
+    animation: zen-prepare 860ms cubic-bezier(0.18, 0.74, 0.16, 1);
+  }
+  .zen-dial[data-phase="running"] .zen-pointer {
+    animation: zen-tick 300ms var(--desk-out);
+  }
+  .zen-dial[data-phase="running"] .zen-dot {
+    transition: transform 0.85s linear;
+  }
+  .zen-dial[data-phase="running"] .zen-dot circle:first-child {
+    animation: zen-pulse 2.4s ease-in-out infinite alternate;
+  }
+  .zen-dial[data-phase="running"] .zen-arc,
+  .zen-capsule[data-phase="running"] .zen-remainder {
+    transition: stroke-dashoffset 0.85s linear;
+  }
+  .zen-dial[data-phase="complete"]::before,
+  .zen-capsule[data-phase="complete"]::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    border-radius: inherit;
+    border: 2px solid var(--zen-signal);
+    box-shadow: 0 0 18px var(--zen-signal);
+    animation: zen-complete 760ms ease-out both;
+  }
+  .zen-sky:has(.zen-dial:is([data-phase="paused"], [data-phase="complete"], [data-phase="ended"]))
+    .zen-orbits {
+    &::after,
+    & i {
+      animation-play-state: paused;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.zen-sky[open],
+  .zen-capsule[data-phase] {
+    animation: none;
+  }
+  .zen-sky :is(button, select, input, label) {
+    transition: none;
+  }
+}
+@media (max-height: 620px) {
+  .zen-stage {
+    padding-block: 4px 12px;
+    gap: 5px;
+  }
+  .zen-controls {
+    gap: 8px;
+  }
+  .zen-dial {
+    width: min(85vw, 256px);
+  }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .zen-stage {
+    flex-direction: row;
+    gap: 3vw;
+  }
+  .zen-dial {
+    width: min(39vw, 70dvh, 320px);
+  }
+  .zen-controls {
+    width: min(49vw, 360px);
+  }
+}
+@media (max-width: 360px) {
+  .zen-durations {
+    gap: 3px;
+  }
+  .zen-durations button,
+  .zen-durations label {
+    font-size: 12px;
+  }
+}

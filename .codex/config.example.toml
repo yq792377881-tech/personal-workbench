@@ -1,0 +1,7 @@
+# macOS 从源码运行时，将此文件复制为 .codex/config.toml，并替换为当前项目的绝对路径。
+# Windows 安装版可在「Agent 中心 → 连接管理」中导出该电脑的配置。
+[mcp_servers.lab_workbench]
+command = "/absolute/path/to/personal-workbench/v2/wb"
+args = ["agent", "mcp", "--read-only"]
+startup_timeout_sec = 20
+tool_timeout_sec = 40

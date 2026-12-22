@@ -1,0 +1,110 @@
+.decision-fields {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.decision-entry,
+.decision-footer,
+.decision-date > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.decision-entry {
+  overflow-wrap: anywhere;
+}
+.decision-date > div {
+  margin-top: 7px;
+  justify-content: flex-start;
+}
+.decision-footer {
+  justify-content: flex-end;
+}
+.decision-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.decision-comparison small {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.decision-comparison label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.decision-grid section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 13px;
+  background: var(--paper);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.decision-grid section.preferred {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.decision-grid .decision-entry {
+  min-height: 24px;
+}
+.decision-reason {
+  margin-top: 9px;
+  font-size: 13px;
+}
+.decision-reason summary {
+  cursor: pointer;
+  line-height: 1.65;
+  color: var(--accent);
+}
+.decision-reason[open] p {
+  max-height: 42vh;
+  overflow: auto;
+}
+@media (max-width: 540px) {
+  .decision-footer .ant-btn {
+    padding-inline: 8px;
+  }
+  .decision-grid section {
+    padding: 10px;
+  }
+}
+.decision-summary {
+  background: var(--paper);
+  padding: 9px 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.decision-summary summary span {
+  display: block;
+  margin: 4px 0 0 15px;
+  color: var(--ink-2);
+}
+.decision-summary > div {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 4px;
+  margin-top: 8px;
+}
+.decision-summary > div strong {
+  font-size: 14px;
+}
+.decision-summary p {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+  color: var(--ink-2);
+}

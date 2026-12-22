@@ -1,0 +1,344 @@
+.home .today-ask-order,
+.home .insert-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 8%, white);
+  color: var(--accent);
+  border: 0;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.home .today-ask-order:hover,
+.home .insert-open:hover {
+  background: color-mix(in srgb, var(--accent) 15%, white);
+}
+.home .brief-overview {
+  flex-wrap: wrap;
+}
+.day-time-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.home .agenda .folio-head {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.insert-zone {
+  position: relative;
+}
+.insert-zone[data-drag="true"] {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.insert-tag,
+.insert-pin {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+.insert-pin {
+  width: 2px;
+  background: var(--accent);
+  top: 0;
+  bottom: 0;
+  box-shadow: 0 0 7px var(--accent);
+}
+.insert-tag {
+  top: -5px;
+  left: 50%;
+  translate: -50% -100%;
+  font-size: 12px;
+  color: white;
+  border-radius: 8px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  background: #191c3a;
+}
+.insert-dialog .ant-modal-body > p,
+.insert-options {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+/* 返回不同数量的试排结果时，输入栏和滑块仍在指针下方。 */
+.ant-modal.insert-dialog {
+  --insert-top: clamp(10px, calc(50dvh - 420px), 100px);
+  top: var(--insert-top);
+  padding-bottom: 0;
+}
+.insert-dialog .ant-modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2 * var(--insert-top));
+  border-radius: 22px;
+}
+.insert-dialog .ant-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.insert-dialog .ant-modal-body > p {
+  margin-top: 5px;
+}
+.insert-title,
+.insert-footer,
+.insert-move,
+.insert-options,
+.insert-track,
+.insert-range {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.insert-title > svg {
+  color: var(--accent);
+}
+.insert-footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.insert-footer > a {
+  margin-right: auto;
+}
+.insert-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px 114px;
+  gap: 8px;
+}
+.insert-fields > * {
+  min-width: 0;
+  width: 100%;
+}
+.insert-fields input[type="time"] {
+  border: 1px solid var(--line);
+  font: 500 14px var(--mono);
+  padding: 4px;
+  border-radius: 8px;
+  min-height: 34px;
+  background: white;
+}
+.insert-track {
+  font-size: 13px;
+  color: #e5e9ff;
+  margin-bottom: 11px;
+}
+.insert-tracks {
+  padding: 19px 18px 13px;
+  border-radius: 14px;
+  background: radial-gradient(120% 400% at 100% 0, #3f407a, transparent 75%), #0e1837;
+  margin-top: 14px;
+}
+.insert-track > div {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  background: #ffffff1a;
+  border-radius: 6px;
+}
+.insert-track i {
+  position: absolute;
+  inset-block: 1px;
+  border-radius: 4px;
+  background: #8798d2;
+  box-shadow: inset 0 0 0 1px #12214666;
+}
+.insert-track i.was {
+  background: repeating-linear-gradient(135deg, #ffcfed88 0 4px, #ffffff30 4px 8px);
+}
+.insert-track i.fixed {
+  background: #ffd588;
+}
+.insert-track i.shifted {
+  background: #b6a2ff;
+}
+.insert-track i.target {
+  background: #75f6dd;
+  box-shadow: 0 0 12px #6fffe64d;
+}
+.insert-track b {
+  position: absolute;
+  inset-block: -4px;
+  width: 2px;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 0 5px #77f9ed;
+}
+.insert-range {
+  justify-content: space-between;
+  gap: 5px;
+  color: #cbd7f8;
+  font-size: 12px;
+  margin-left: 35px;
+}
+.insert-slider {
+  display: block;
+  cursor: ew-resize;
+  width: calc(100% - 71px);
+  height: 28px;
+  margin: 0 18px 6px 53px;
+  accent-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat;
+}
+.insert-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 2px 5px #14236230,
+    inset 0 -2px 5px var(--paper);
+  border-radius: 999px;
+}
+.insert-slider:active::-webkit-slider-thumb {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.insert-slider::-moz-range-thumb {
+  width: 24px;
+  height: 16px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+}
+.insert-move {
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14px;
+}
+.insert-move > span {
+  padding: 3px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.insert-move > .first {
+  background: #d9fcf4;
+  color: #006553;
+}
+.insert-move > .later {
+  background: #f0edff;
+  color: #5e41bd;
+}
+.insert-move small {
+  font-size: 12px;
+  margin-left: 8px;
+  color: var(--ink-2);
+}
+.insert-move b {
+  font-weight: 560;
+}
+.insert-move div > div {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.insert-move div > div svg {
+  vertical-align: middle;
+  margin-inline: 6px;
+}
+.insert-options {
+  margin: 14px 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.insert-options b {
+  font-weight: 550;
+  width: 100%;
+}
+.insert-options button {
+  color: var(--accent);
+  font: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.insert-options button:hover {
+  border-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .insert-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .insert-fields > .ant-select:first-child {
+    grid-column: 1/-1;
+  }
+  .insert-dialog .ant-modal-container {
+    padding: 16px;
+  }
+  .insert-tracks {
+    padding: 13px 9px;
+  }
+  .insert-slider {
+    width: calc(100% - 53px);
+    margin-inline: 44px 9px;
+    height: 44px;
+  }
+  .insert-range {
+    font-size: 11px;
+    margin-left: 0;
+  }
+  .insert-footer {
+    gap: 6px;
+  }
+  .insert-footer .ant-btn,
+  .insert-options button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 374px) {
+  .home .insert-open svg,
+  .home .agenda .folio-head .more svg {
+    display: none;
+  }
+  .home .insert-open {
+    padding-inline: 5px;
+  }
+  .insert-footer > a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .insert-move,
+  .insert-tag {
+    animation: desk-change 180ms var(--desk-out);
+  }
+  .insert-track i:is(.shifted, .target) {
+    transform-origin: left;
+    animation: insert-arrive 250ms var(--desk-out);
+  }
+  .home .insert-open,
+  .home .today-ask-order,
+  .insert-options button {
+    transition:
+      transform 0.15s var(--desk-out),
+      background-color 0.15s ease;
+  }
+  .home .insert-open:active,
+  .home .today-ask-order:active,
+  .insert-options button:active {
+    transform: scale(0.96);
+  }
+}
+@keyframes insert-arrive {
+  from {
+    opacity: 0.2;
+    transform: scaleX(0.2);
+  }
+}

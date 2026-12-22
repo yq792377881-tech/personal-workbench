@@ -1,0 +1,114 @@
+.morning-strip,
+.morning-heading,
+.morning-action,
+.morning-plan,
+.morning-inbox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.morning-strip {
+  margin: 0 0 18px;
+  padding: 15px 20px;
+  border: 1px solid #cfe3db;
+  background: #eaf4ef;
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+.morning-body {
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.morning-time {
+  padding: 14px 17px;
+  background: #edf6f1;
+  border-radius: 12px;
+}
+.morning-time div,
+.morning-plan > span,
+.morning-body p,
+.morning-row small {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.morning-time div {
+  margin-top: 5px;
+}
+.morning-time strong {
+  font-size: 16px;
+}
+.morning-time time {
+  font: 13px var(--mono);
+  margin-right: 6px;
+}
+.morning-time span {
+  font-size: 12px;
+  margin-left: 6px;
+}
+.morning-body h3 {
+  font-size: 17px;
+  margin: 22px 0 5px;
+  scroll-margin-top: 12px;
+}
+.morning-body h3 em {
+  font: 500 15px var(--mono);
+  color: var(--accent);
+}
+.morning-body p {
+  margin: 4px 0 9px;
+}
+.morning-row {
+  display: block;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.morning-row small {
+  display: block;
+  margin-top: 3px;
+}
+.morning-row small.morning-warn {
+  color: var(--warn);
+}
+.morning-heading {
+  align-items: baseline;
+}
+.morning-heading b {
+  color: var(--accent);
+  font-size: 12px;
+  flex: none;
+  padding: 1px 7px;
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
+.morning-heading a:first-of-type,
+.morning-row strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.morning-body a:not(.ant-btn) {
+  color: var(--accent);
+}
+.morning-body a:not(.ant-btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.morning-action {
+  flex: none;
+  margin-left: auto;
+  font-size: 13px;
+  gap: 3px;
+}
+.morning-plan {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  gap: 10px;
+}
+.morning-inbox {
+  margin-top: 22px;
+}
+@media (max-width: 520px) {
+  .morning-heading {
+    flex-wrap: wrap;
+  }
+}

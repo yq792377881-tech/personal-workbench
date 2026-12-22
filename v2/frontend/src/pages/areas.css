@@ -1,0 +1,132 @@
+.area-directory .page-head {
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.area-directory .more,
+.area-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.area-directory > p,
+.area-name p {
+  color: var(--ink-2);
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.area-tools,
+.area-tools [role="group"],
+.area-links,
+.area-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.area-tools {
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+.area-tools [role="group"] {
+  margin-right: auto;
+  gap: 2px;
+}
+.area-tools [role="group"] button {
+  padding-inline: 11px;
+}
+.area-tools button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.area-tools .ant-input-affix-wrapper {
+  width: 226px;
+  max-width: 100%;
+}
+.area-directory .area-list {
+  padding: 0;
+  container-type: inline-size;
+}
+.area-list article {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr) auto;
+  gap: 10px 20px;
+  padding: 18px 20px;
+}
+.area-list article + article {
+  border-top: 1px solid var(--line-soft);
+}
+.area-name {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.area-name > svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+.area-name a {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.area-name .num {
+  font-size: 12px;
+  font-weight: 400;
+}
+.area-name p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+.area-links {
+  gap: 8px 14px;
+}
+.area-links a {
+  color: var(--ink-2);
+  font-size: 13px;
+  min-height: 26px;
+}
+.area-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.area-detail .detail-title {
+  overflow-wrap: anywhere;
+}
+.area-detail .overview-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+@container (max-width: 780px) {
+  .area-list article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px;
+  }
+  .area-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@container (max-width: 530px) {
+  .area-list article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .area-list .area-actions button {
+    min-height: 32px;
+  }
+}
+@media (max-width: 850px) {
+  .area-tools [role="group"] {
+    flex-basis: 100%;
+  }
+  .area-tools .ant-input-affix-wrapper {
+    flex: 1;
+    min-width: 120px;
+  }
+}

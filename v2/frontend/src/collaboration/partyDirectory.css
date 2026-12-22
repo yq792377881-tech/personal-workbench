@@ -1,0 +1,109 @@
+.project-switch button svg { vertical-align: -3px; }
+.project-switch { gap: 4px 18px; }
+.pd-modal .pd-panel { padding: 0; border: 0; }
+.pd-panel, .pd-modal { color: var(--ink); }
+.pd-bar, .pd-actions, .pd-tabs, .pd-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pd-bar { justify-content: space-between; gap: 12px; }
+.pd-actions { justify-content: flex-end; }
+.pd-intro h2 { margin: 0 0 4px; font-size: 18px; font-weight: 620; }
+.pd-modal .pd-intro h2 { font-size: 15px; }
+.pd-panel small, .pd-panel .pd-desc { color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.pd-tools { padding-block: 20px 12px; border-bottom: 1px solid var(--line); }
+.pd-tools .ant-input-affix-wrapper { flex: 1 1 210px; max-width: 320px; }
+.pd-tabs { gap: 4px; }
+.pd-tabs button {
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 34px;
+  transition: color .18s, background .18s;
+}
+.pd-tabs span { font: 500 12px var(--mono); }
+.pd-tabs button:hover { background: var(--paper); }
+.pd-tabs button:focus-visible { outline: 2px solid var(--accent); }
+.pd-tabs button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.pd-list { margin: 0; padding: 0; list-style-type: none; }
+.pd-row {
+  padding: 14px 4px;
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) auto;
+  gap: 12px;
+  align-items: center;
+  transition: background .2s;
+}
+.pd-row + .pd-row { border-top: 1px solid var(--line-soft); }
+.pd-row:hover { background: color-mix(in srgb, var(--paper) 60%, transparent); }
+.pd-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  color: var(--ink-2);
+  background: var(--paper);
+}
+.pd-icon[data-kind="groups"] { color: var(--accent); background: var(--accent-soft); }
+.pd-icon[data-kind="person"] { border-radius: 50%; }
+.pd-copy { display: grid; grid-template-columns: minmax(0,1fr); gap: 3px; }
+.pd-name strong { font-size: 15px; font-weight: 600; }
+.pd-name { gap: 2px 10px; }
+.pd-summary { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.pd-row .pd-actions { gap: 5px; }
+.pd-row .ant-btn { min-height: 32px; }
+.pd-row .pd-delete { min-width: 32px; color: var(--ink-2); }
+.pd-row .pd-delete:hover { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.pd-panel .pd-warning, .pd-modal .pd-warning { color: var(--warn); }
+.pd-empty { padding: 42px 12px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.pd-empty svg { color: var(--accent); }
+.pd-picker { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr); }
+.pd-picker .pd-bar { gap: 4px; }
+.pd-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr));
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-height: min(32dvh, 320px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pd-members .ant-checkbox-wrapper {
+  padding: 8px;
+  background: var(--paper);
+  border-radius: 8px;
+  transition: background .16s;
+  align-items: center;
+}
+.pd-members .ant-checkbox-wrapper-checked { background: var(--accent-soft); }
+.pd-members small { display: block; font-size: 12px; }
+.pd-members p { padding: 16px; margin: 0; text-align: center; color: var(--ink-2); }
+.pd-modal .ant-modal-body { overscroll-behavior: contain; }
+.pd-panel { container-type: inline-size; }
+@container (max-width: 610px) {
+  .pd-intro h2 { font-size: 16px; }
+  .pd-tools .ant-input-affix-wrapper { max-width: none; }
+  .pd-row { grid-template-columns: 32px minmax(0,1fr); gap: 6px 10px; padding-inline: 0; }
+  .pd-row .pd-actions { grid-column: 1 / -1; }
+  .pd-tabs { gap: 2px; }
+  .pd-tabs button { padding-inline: 6px; font-size: 13px; }
+  .pd-panel .ant-btn { min-height: 36px; padding-inline: 8px; gap: 4px; }
+  .pd-row .pd-delete { min-width: 36px; }
+  .pd-summary { white-space: normal; }
+}
+@media (max-width: 520px) {
+  .pd-modal .ant-modal-container { padding-inline: 14px; }
+  .pd-picker .pd-tabs button { padding-inline: 6px; }
+  .pd-modal .ant-btn { min-height: 36px; padding-inline: 9px; }
+  .project-switch { column-gap: 12px; }
+  .project-switch button { font-size: 14px; }
+}

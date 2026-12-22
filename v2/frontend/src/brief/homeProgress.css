@@ -1,0 +1,257 @@
+/* 一组跟进入口一起换行，窄屏下与简报其它按钮共同排布。 */
+.home .focus-footer .hp-links {
+  gap: inherit;
+  flex-wrap: wrap;
+}
+.home .focus-footer .hp-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-height: 30px;
+}
+.home .focus-footer .hp-links button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home .focus-footer .hp-links button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+@media (min-width: 561px) and (max-width: 1340px) {
+  .home .focus-brief .focus-footer {
+    gap: 3px 12px;
+  }
+}
+@media (max-width: 720px) {
+  .home .focus-footer .hp-links {
+    display: contents;
+  }
+}
+.home .hp-card,
+.home #home-milestones {
+  scroll-margin-top: 84px;
+}
+.home .hp-card {
+  --hp-pad: 12px;
+  container-type: inline-size;
+}
+.home[data-density="compact"] .hp-card {
+  --hp-pad: 7px;
+}
+.home .hp-card:focus,
+.home #home-milestones:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  outline-offset: 4px;
+}
+.home .hp-card :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hp-card .folio-head {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.hp-card .hp-subhead,
+.hp-card .hp-subhead :is(h3, a),
+.hp-card .hp-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hp-card .hp-subhead {
+  flex-wrap: wrap;
+  min-height: 35px;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 5px 10px;
+}
+.hp-card .hp-subhead h3 {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.hp-card .hp-subhead a {
+  margin-left: auto;
+  color: var(--accent);
+  min-height: 26px;
+}
+.hp-card .hp-subhead a:hover {
+  text-decoration: underline;
+}
+.hp-card .hp-subhead em,
+.hp-card .folio-head em {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+.hp-card .hp-subhead em {
+  background: var(--card);
+  padding: 2px 6px;
+}
+.hp-rows + .hp-subhead,
+.hp-rows + #home-milestones {
+  margin-top: 10px;
+}
+.hp-card .hp-line,
+.hp-card .hp-group,
+.hp-card .hp-next {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 5px 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.hp-rows > :is(.hp-list, .hp-line) + :is(.hp-list, .hp-line) {
+  border-top: 1px solid var(--line-soft);
+}
+.hp-card :is(.hp-line, .hp-list) {
+  padding-block: var(--hp-pad);
+}
+.hp-card .hp-rows:last-child > :is(.hp-line, .hp-list):last-child {
+  padding-bottom: 3px;
+}
+.hp-card :is(.hp-line, .hp-group) strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.hp-card :is(.hp-line, .hp-group) small {
+  display: block;
+  font-size: 13px;
+}
+.hp-card :is(.hp-line, .hp-group, .hp-next) > svg {
+  color: var(--ink-3);
+}
+.hp-card [data-tone="danger"] { --hp-color: var(--danger); }
+.hp-card [data-tone="warn"] { --hp-color: var(--warn); }
+.hp-card [data-tone="accent"] { --hp-color: var(--accent); }
+.hp-card [data-tone="muted"] { --hp-color: var(--ink-2); }
+.hp-state {
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.65;
+  padding: 2px 8px;
+  color: var(--hp-color);
+  background: color-mix(in srgb, var(--hp-color) 9%, var(--card));
+  border-radius: 7px;
+  max-width: 9em;
+}
+.hp-progress {
+  display: grid;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.hp-meter {
+  position: relative;
+  display: block;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.hp-meter i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--accent) 38%, var(--card));
+}
+.hp-meter i + i {
+  background: var(--iris, var(--accent));
+}
+.hp-card .hp-next {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  padding: 6px 9px;
+  margin-top: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--card));
+  font-size: 13px;
+}
+.hp-card .hp-next > svg { grid-column: 4; }
+.hp-card .hp-next small {
+  margin-top: 0;
+  text-align: right;
+}
+.hp-card .hp-more {
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  justify-content: center;
+  min-height: 34px;
+  width: 100%;
+}
+.hp-card .hp-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.hp-card :is(.hp-more, .hp-next):hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.hp-card :is(.hp-line, .hp-group, .hp-next):hover :is(strong, svg) {
+  color: var(--accent);
+}
+.hp-notice {
+  margin: 0;
+  padding: var(--hp-pad) 2px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.hp-notice a {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .hp-card :is(svg, strong, .hp-next, .hp-more, .hp-meter i) {
+    transition: transform .22s ease, color .18s ease, background-color .18s ease, width .3s ease;
+  }
+  html:not([data-motion="reduced"]) .hp-card :is(.hp-line, .hp-group, .hp-next):hover > svg {
+    transform: translateX(3px);
+  }
+}
+@container (max-width: 450px) {
+  .hp-card .hp-group {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hp-card .hp-group > svg {
+    grid-area: 1 / 2;
+  }
+  .hp-card .hp-progress {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+  }
+  .hp-card .hp-next {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2px 8px;
+  }
+  .hp-card .hp-next small {
+    grid-area: 2 / 2;
+    text-align: left;
+  }
+  .hp-card .hp-next > svg { grid-area: 1 / 3; }
+  .hp-card .hp-state { max-width: 7em; }
+}
+@media (max-width: 560px) {
+  .home .focus-brief .focus-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  .home .focus-brief .focus-footer button {
+    min-height: 34px;
+  }
+}

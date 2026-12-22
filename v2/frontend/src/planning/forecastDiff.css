@@ -1,0 +1,40 @@
+.wp-impact {
+  min-width: 0;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.wp-impact-row {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.wp-impact-row b {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.wp-impact-row .lost,
+.wp-impact-row .tighter {
+  color: var(--warn);
+}
+
+.wp-impact-row span {
+  color: var(--ink-2);
+  font: 12px var(--mono);
+}
+
+.wp-impact-row small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-impact summary {
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 8px;
+  cursor: pointer;
+}

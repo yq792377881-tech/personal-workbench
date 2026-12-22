@@ -1,0 +1,13 @@
+[project]
+name = "lab-workbench-backend"
+version = "0.1.0"
+description = "实验室管理工作台后端"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "Django==5.2.19",
+    "djangorestframework==3.18.3",
+    "whitenoise>=6.9",
+]
+
+[tool.uv]
+package = false

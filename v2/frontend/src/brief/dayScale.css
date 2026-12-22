@@ -1,0 +1,223 @@
+.time-ribbon {
+  --ribbon-accent: #5c52e8;
+  --ribbon-lake: #238bb8;
+  --ribbon-quiet: #646c86;
+  --ribbon-surface: #f4f5ff;
+  --ribbon-done: #a8b1c9;
+  --ribbon-fixed: #efaa4e;
+  position: relative;
+  padding-bottom: 3px;
+  font-size: 12px;
+  color: var(--ribbon-quiet);
+}
+html[data-theme="classic"] .time-ribbon {
+  --ribbon-accent: #086756;
+  --ribbon-lake: #319283;
+  --ribbon-quiet: #536a64;
+  --ribbon-surface: #eff7f4;
+  --ribbon-done: #92ada7;
+  --ribbon-fixed: #c58b45;
+}
+.time-ribbon time {
+  font: 500 11px/15px var(--mono);
+  white-space: nowrap;
+}
+.time-ribbon button {
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+.time-ribbon button:focus-visible {
+  outline: 2px solid var(--ribbon-accent);
+  outline-offset: 1px;
+}
+.time-ribbon .day-scale {
+  height: 28px;
+  position: relative;
+  background: transparent;
+  margin: 0;
+}
+.time-ribbon .day-scale button {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 5px;
+}
+.time-ribbon .day-scale button::before {
+  content: "";
+  position: absolute;
+  inset: 7px min(0.6px, 5%);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ribbon-lake) 15%, white);
+}
+.time-ribbon .day-scale .gap[aria-current]::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ribbon-done) 20%, white) var(--elapsed),
+    color-mix(in srgb, var(--ribbon-lake) 33%, white) var(--elapsed)
+  );
+}
+.time-ribbon .day-scale .planned::before {
+  background: linear-gradient(115deg, var(--ribbon-accent), var(--ribbon-lake));
+}
+.time-ribbon .day-scale .fixed::before {
+  background: repeating-linear-gradient(120deg, transparent 0 4px, #fff3 4px 6px), var(--ribbon-fixed);
+}
+.time-ribbon .day-scale .done::before {
+  background: var(--ribbon-done);
+}
+.time-ribbon .day-scale .past::before {
+  background: color-mix(in srgb, var(--ribbon-done) 20%, white);
+}
+.time-ribbon .day-scale button:is(:hover, :focus-visible, [aria-expanded="true"])::before {
+  transform: scaleY(1.26);
+  box-shadow: inset 0 0 0 1px var(--ribbon-accent);
+}
+.time-ribbon .ribbon-now {
+  display: block;
+  position: relative;
+  translate: -50%;
+  width: fit-content;
+  color: var(--ribbon-accent);
+}
+.time-ribbon .day-scale i {
+  position: absolute;
+  pointer-events: none;
+  inset-block: 3px 4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--ribbon-accent);
+  box-shadow: 0 0 0 1px white;
+}
+.time-ribbon .day-scale i::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: 0 0 0 1px white;
+}
+.ribbon-ticks {
+  position: relative;
+  height: 20px;
+  margin-top: -4px;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--ribbon-done) 1px, transparent 1px) repeat-x;
+}
+.ribbon-ticks time {
+  position: absolute;
+  bottom: 0;
+  translate: -50%;
+}
+.ribbon-ticks time::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  height: 4px;
+  border-left: 1px solid;
+}
+.ribbon-ticks time:first-child {
+  translate: 0;
+}
+.ribbon-ticks time:first-child::before {
+  left: 0;
+}
+.ribbon-ticks time:last-child {
+  translate: -100%;
+}
+.ribbon-ticks time:last-child::before {
+  left: calc(100% - 1px);
+}
+.ribbon-hint {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: white;
+  background: var(--ink);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.ribbon-detail,
+.ribbon-controls,
+.ribbon-detail button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ribbon-detail {
+  margin-top: 8px;
+  background: var(--ribbon-surface);
+  padding: 9px 10px;
+  border-radius: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ribbon-copy {
+  flex: 1 1 160px;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ribbon-copy b {
+  font-size: 13px;
+  color: var(--ink);
+}
+.ribbon-controls button {
+  width: 28px;
+  height: 30px;
+  border-radius: 6px;
+}
+.ribbon-controls button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.ribbon-controls button:hover:enabled {
+  color: var(--ribbon-accent);
+  background: white;
+}
+.time-ribbon .ribbon-start {
+  flex: 1 0 auto;
+  background: var(--ribbon-accent);
+  gap: 6px;
+  font-size: 13px;
+  padding: 7px 11px;
+  min-height: 32px;
+  border-radius: 7px;
+  color: white;
+}
+.time-ribbon .ribbon-start:hover {
+  filter: brightness(0.91);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .time-ribbon .day-scale button::before {
+    transition:
+      transform 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+  .time-ribbon .day-scale i,
+  .time-ribbon .ribbon-now {
+    transition: left 280ms ease-out;
+  }
+  .ribbon-detail,
+  .ribbon-hint {
+    animation: desk-change 160ms var(--desk-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .time-ribbon > .day-scale[role="toolbar"] {
+    animation: none;
+  }
+}

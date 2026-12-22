@@ -1,0 +1,222 @@
+[data-theme="aurora"] .agent-inbox .proposal-head .ant-btn:not(.ah-ask) {
+  background: #171b47a8;
+}
+[data-theme="aurora"] .agent-inbox .proposal-head .ant-btn:not(.ah-ask):hover {
+  background: #353e7cd9;
+}
+:root .agent-inbox .proposal-head .ant-btn.ah-ask {
+  color: #133725;
+  background: linear-gradient(115deg, #b0fadf, #aee6fa);
+  border-color: transparent;
+  font-weight: 660;
+}
+:root .agent-inbox .proposal-head .ant-btn.ah-ask:hover {
+  color: #132b3c;
+  background: #cdfff0;
+}
+.ah-nav,
+.ah-nav a,
+.ah-panel h2,
+.ah-export summary,
+.ah-check,
+.ah-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ah-nav {
+  align-self: start;
+  justify-self: start;
+  padding: 4px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card), transparent 28%);
+}
+.ah-nav a {
+  text-decoration: none;
+  color: var(--ink-2);
+  padding: 9px 16px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 550;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.ah-nav a:is(:hover, [aria-current]) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ah-panel {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+.ah-panel small {
+  display: block;
+}
+.ah-item,
+.ah-export {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.ah-item strong {
+  display: block;
+  line-height: 1.6;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.ah-direct, .ah-direct-grid {
+  display: grid;
+  gap: 12px;
+}
+.ah-direct-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.ah-direct-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-soft), var(--card) 75%);
+}
+.ah-direct-card .proposal-tools {
+  margin-top: 12px;
+}
+.ah-send-pref {
+  padding-top: 10px;
+}
+.ah-check {
+  margin-top: 10px;
+}
+.ah-check small.ah-error {
+  color: var(--danger);
+}
+.ah-ok {
+  color: #12765f;
+  font-size: 13px;
+}
+.ah-chip {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
+  margin-left: 8px;
+}
+.ah-chip:is(.off, .done, .cancelled) {
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.ah-chip.error {
+  color: var(--danger);
+  background: #fff0ed;
+}
+.ah-export summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ah-export summary:after {
+  content: "＋";
+  margin-left: auto;
+}
+.ah-export[open] summary:after {
+  content: "－";
+}
+.ah-export p {
+  line-height: 1.65;
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+.ah-export .proposal-line {
+  margin: 12px 0;
+}
+.ah-export label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.ah-export input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.ah-export pre {
+  padding: 15px;
+  background: #142038;
+  color: #dbf3ef;
+  font: 13px/1.6 var(--mono);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+@media (max-width: 570px) {
+  .ah-panel {
+    padding: 18px 14px;
+  }
+  .ah-nav {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    width: 100%;
+    gap: 2px;
+  }
+  .ah-nav a {
+    font-size: 13px;
+    padding-inline: 0;
+    gap: 4px;
+    justify-content: center;
+  }
+  .ah-nav svg {
+    display: none;
+  }
+  .agent-inbox .proposal-head .proposal-tools {
+    gap: 6px;
+  }
+  :root .agent-inbox .proposal-head .proposal-tools .ant-btn {
+    padding-inline: 8px;
+  }
+  .agent-inbox .ah-refresh-text {
+    display: none;
+  }
+  :root .agent-inbox .proposal-head .proposal-tools .ah-refresh {
+    width: 36px;
+    gap: 0;
+  }
+  .agent-inbox .proposal-head .proposal-tools .ant-btn:not(.ah-refresh) {
+    flex: 1;
+  }
+  [data-theme="aurora"] .agent-inbox .proposal-head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(5deg, #0e153fd9, transparent 90%);
+    z-index: -1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .ah-nav a:active {
+    transform: scale(0.97);
+  }
+  :root:not([data-motion="reduced"]) .ah-panel {
+    animation: ah-enter 0.24s ease-out both;
+  }
+  @keyframes ah-enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}

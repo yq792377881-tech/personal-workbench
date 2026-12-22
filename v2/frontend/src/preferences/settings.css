@@ -1,0 +1,55 @@
+.home-settings .ant-modal-body {
+  max-height: max(130px, calc(100dvh - 180px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: -6px;
+  padding: 10px 6px 6px;
+}
+.home-settings-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 24px;
+}
+.home-settings-fields .ant-radio-button-wrapper {
+  padding-inline: 4px;
+}
+.home-settings-sections,
+.home-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.home-settings-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.home-settings .ant-modal-body p {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.home-settings-actions .ant-btn:first-child {
+  margin-right: auto;
+  padding-inline: 0;
+  color: var(--ink-2);
+}
+@media (max-width: 460px) {
+  .home-settings .ant-modal-container {
+    padding-inline: 16px;
+  }
+  .home-settings-fields {
+    gap: 14px;
+  }
+  .home-settings-sections {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+  .home-settings-sections .ant-checkbox-wrapper {
+    padding-block: 3px;
+  }
+}

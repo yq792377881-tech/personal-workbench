@@ -1,0 +1,148 @@
+.trace-title,
+.trace-meta,
+.trace-footer,
+.trace-body h3,
+.trace-meta a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.trace-title svg,
+.trace-body h3 svg {
+  color: var(--accent);
+}
+.trace-footer {
+  justify-content: flex-end;
+}
+.trace-footer button:first-child:not(:last-child) {
+  margin-right: auto;
+}
+.trace-body {
+  max-height: min(68dvh, 690px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  padding: 4px 5px 4px 0;
+}
+.trace-body header {
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+.trace-meta {
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.trace-meta a {
+  gap: 2px;
+  color: var(--accent);
+}
+.trace-body h2 {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.trace-body header p {
+  color: var(--accent);
+  margin: 0;
+}
+.trace-dialog .trace-wait {
+  color: var(--warn);
+}
+.trace-empty {
+  margin: 20px 0;
+  color: var(--ink-2);
+}
+.trace-body h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 16px 0 3px;
+}
+.trace-body h3 span {
+  font: 12px var(--mono);
+  color: var(--ink-2);
+}
+.trace-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: baseline;
+}
+.trace-row + .trace-row {
+  border-top: 1px solid var(--line-soft);
+}
+.trace-row > span {
+  font-size: 13px;
+  color: var(--ink-2);
+  padding-left: 24px;
+}
+.trace-row > :last-child {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  font: inherit;
+  line-height: 1.55;
+  text-align: left;
+  padding: 9px 26px 9px 10px;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+.trace-row a,
+.trace-row button {
+  cursor: pointer;
+}
+.trace-row strong {
+  font-weight: 550;
+}
+.trace-row small {
+  font-size: 13px;
+  display: block;
+  white-space: pre-wrap;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.trace-row .trace-path {
+  font: 12px var(--mono);
+  margin-top: 6px;
+}
+.trace-row svg {
+  position: absolute;
+  right: 6px;
+  top: 13px;
+  color: var(--accent);
+}
+.trace-row :is(a, button):hover {
+  background: var(--paper);
+  color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 580px) {
+  .trace-dialog .ant-modal-container {
+    padding-inline: 16px;
+  }
+  .trace-row {
+    display: block;
+  }
+  .trace-row > span {
+    display: block;
+    padding: 9px 0 0 10px;
+  }
+  .trace-row > :last-child {
+    padding-top: 4px;
+  }
+  .trace-row svg {
+    top: 7px;
+  }
+  .trace-body header {
+    padding: 10px 12px;
+  }
+  .trace-body h2 {
+    font-size: 16px;
+  }
+}

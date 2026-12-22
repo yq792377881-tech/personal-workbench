@@ -1,0 +1,67 @@
+.first-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid #cddfd9;
+  border-radius: 12px;
+  background: #fff;
+}
+.first-day-intro {
+  padding: 22px;
+  background: #124f46;
+  color: #fff;
+}
+.first-day-intro h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.first-day-intro p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #ddf3ea;
+  line-height: 1.65;
+}
+.first-day-actions,
+.first-day-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+}
+.first-day-actions .ant-btn {
+  height: 38px;
+}
+.first-day-options {
+  grid-column: 1 / -1;
+  gap: 2px 22px;
+  flex-wrap: wrap;
+  padding-block: 5px;
+  background: #fbfcfc;
+  border-top: 1px solid var(--line-soft);
+}
+.first-day-options .ant-btn {
+  padding-inline: 0;
+  gap: 6px;
+  font-size: 13px;
+}
+@media (max-width: 930px) {
+  .first-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .first-day-intro,
+  .first-day-actions {
+    padding: 14px 15px;
+  }
+  .first-day-options {
+    padding-inline: 15px;
+    column-gap: 12px;
+  }
+  .first-day-actions .ant-btn {
+    flex: 1;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}

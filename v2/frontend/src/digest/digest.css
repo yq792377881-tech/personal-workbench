@@ -1,0 +1,222 @@
+.digest,
+.digest-panel,
+.digest-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.digest h1,
+.digest h2,
+.digest h3 {
+  margin: 0;
+  font-weight: 620;
+}
+.digest h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.digest h2 {
+  font-size: 17px;
+}
+.digest h3 {
+  font-size: 15px;
+  margin: 0;
+  min-width: 0;
+}
+.digest-fact label {
+  cursor: pointer;
+}
+.digest-fact label:hover {
+  color: var(--accent);
+}
+.digest-info {
+  margin-top: 3px;
+}
+.digest-fact .digest-row {
+  gap: 3px 12px;
+}
+.digest small,
+.digest-hint,
+.digest-preview small,
+.digest-empty {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.digest-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  padding: 18px 22px;
+  min-width: 0;
+}
+.digest-row,
+.digest-actions,
+.digest-switch,
+.digest-pair {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.digest-row {
+  justify-content: space-between;
+}
+.digest-row .ant-input-affix-wrapper {
+  flex: 1 1 185px;
+}
+.digest-actions {
+  justify-content: flex-end;
+}
+.digest-scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.digest-scope > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  font-size: 13px;
+}
+.digest-pair > * {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.digest-scope .ant-select {
+  min-width: 0;
+}
+.digest-switch {
+  gap: 4px;
+}
+.digest-switch button {
+  border: 0;
+  background: none;
+  padding: 7px 11px;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.digest-switch button span {
+  font: 12px var(--mono);
+}
+.digest-switch button:hover {
+  background: var(--paper);
+}
+.digest-switch button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.digest-panel p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.digest-fact {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  border-top: 1px solid var(--line-soft);
+  padding: 13px 6px 0;
+  overflow-wrap: anywhere;
+}
+.digest-fact[data-picked="true"] h3 {
+  color: var(--accent);
+}
+.digest-fact a,
+.digest-fact summary {
+  font-size: 13px;
+  color: var(--accent);
+}
+.digest-fact a svg {
+  vertical-align: middle;
+}
+.digest-fact summary {
+  cursor: pointer;
+}
+.digest-fact details {
+  margin-top: 3px;
+  color: var(--ink-2);
+}
+.digest-fact details > div {
+  padding: 9px 12px;
+  background: var(--paper);
+  border-radius: 7px;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.digest-fact details p {
+  margin-top: 5px;
+  margin-bottom: 6px;
+}
+.digest-warn {
+  color: var(--warn);
+  font-size: 13px;
+}
+.digest-empty {
+  text-align: center;
+  padding-block: 25px;
+}
+.digest-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 14px;
+  z-index: 2;
+  border: 1px solid #cee5d8;
+  background: #f1f9f5;
+  border-radius: 10px;
+  color: var(--accent);
+}
+.digest-preview .ant-input {
+  height: clamp(170px, 42dvh, 500px);
+  line-height: 1.8;
+}
+.digest-checks {
+  max-height: min(22dvh, 175px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: var(--warn);
+  background: #fff8ec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.digest-checks summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.digest-checks ul {
+  margin: 2px 0 6px;
+  padding-left: 22px;
+}
+@media (max-width: 990px) {
+  .digest-scope {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .digest-scope > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 580px) {
+  .digest-panel {
+    padding: 14px;
+  }
+  .digest-scope {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .digest-switch button {
+    padding: 7px 8px;
+  }
+  .digest-actions .ant-btn {
+    padding-inline: 8px;
+  }
+  .digest-bar {
+    padding: 8px;
+  }
+}

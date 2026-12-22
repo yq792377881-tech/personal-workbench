@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# 给智能体用的命令行入口：wb info / wb task add ... 直接读写数据库，不依赖网页服务是否在运行。
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT/backend"
+exec uv run --quiet python -m apps.tracker.wb "$@"
